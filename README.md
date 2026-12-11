@@ -18,6 +18,17 @@ After installation, set zsh as default and restart your session:
 chsh -s $(which zsh)
 ```
 
+## Machine with its own Neovim config
+
+`chezmoi init` asks "Manage the Neovim config with chezmoi". Answer `false` on a machine that keeps its own
+`~/.config/nvim`. chezmoi then skips that folder. To change the answer later, run `chezmoi init --prompt`.
+
+## Worktree helpers
+
+`wta`, `wtj` and `wtprune` (`dot_zshrc.d/worktrunk.zsh`) scan `~/projects` and each client folder: a folder
+below `~/projects` with an `AGENTS.md` overlay. Set `WT_ROOTS` before the fragment loads to override.
+Test: `zsh tests/worktrunk.test.zsh`.
+
 ## Testing / Reset Chezmoi
 
 To reset chezmoi and start fresh (useful for testing):
