@@ -29,6 +29,12 @@ chsh -s $(which zsh)
 below `~/projects` with an `AGENTS.md` overlay. Set `WT_ROOTS` before the fragment loads to override.
 Test: `zsh tests/worktrunk.test.zsh`.
 
+## Inbox capture (harness)
+
+`todo <text>` (`dot_zshrc.d/harness.zsh`) and `<leader>it` in Neovim (`config/harness.lua`) add one line to the
+inbox of the current client with `harness todo`. The `harness` binary comes from ai-harness-config
+(`install.sh`). Test: `zsh tests/harness.test.zsh`.
+
 ## Testing / Reset Chezmoi
 
 To reset chezmoi and start fresh (useful for testing):
