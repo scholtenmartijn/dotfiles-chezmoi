@@ -53,6 +53,9 @@ keymap("n", "<leader>Y", [["+Y]], { desc = "Yank line to clipboard" })
 -- Delete without yanking
 keymap({ "n", "v" }, "<leader>d", [["_d]], { desc = "Delete without yanking" })
 
+-- Inbox capture (harness todo)
+keymap("n", "<leader>it", function() require("config.harness").prompt() end, { desc = "Inbox: add todo" })
+
 -- Quick save
 keymap("n", "<leader>w", "<cmd>w<CR>", { desc = "Save file" })
 keymap("n", "<leader>q", "<cmd>q<CR>", { desc = "Quit" })

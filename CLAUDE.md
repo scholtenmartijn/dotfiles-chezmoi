@@ -78,6 +78,7 @@ Git identity (`.name`, `.email`, `.signingkey`) comes from `[data]` in `.chezmoi
 ├── dot_zshrc.tmpl                         # Zsh config (templated; sources ~/.zshrc.d/*.zsh)
 ├── dot_zshrc.d/                           # Modular zsh fragments (one file per tool)
 │   ├── opencode.zsh                       # opencode PATH + alias
+│   ├── harness.zsh                        # `todo <text>`: harness todo (inbox capture)
 │   └── worktrunk.zsh                      # wt shell init + wta/wtj/wtprune helpers (roots: ~/projects + client folders)
 ├── tests/                                 # zsh tests for the fragments (ignored by chezmoi)
 ├── dot_p10k.zsh                           # Powerlevel10k prompt config
@@ -93,6 +94,7 @@ Git identity (`.name`, `.email`, `.signingkey`) comes from `[data]` in `.chezmoi
         └── lua/
             ├── config/options.lua          # Neovim options
             ├── config/keymaps.lua          # Key mappings (leader = Space)
+            ├── config/harness.lua          # <leader>it: prompt, then harness todo
             └── plugins/
                 ├── init.lua                # Plugin list (lazy.nvim)
                 ├── lsp.lua                 # LSP: Go, Python, YAML, Lua, Terraform, Bash
