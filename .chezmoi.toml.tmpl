@@ -10,12 +10,15 @@
 {{- if not $name -}}{{- $name = promptStringOnce . "name" "Git author name" .chezmoi.username -}}{{- end -}}
 {{- if not $email -}}{{- $email = promptStringOnce . "email" "Git email" -}}{{- end -}}
 {{- if not $signingkey -}}{{- $signingkey = promptStringOnce . "signingkey" "GPG signing key ID (empty = no signing)" -}}{{- end -}}
+{{- /* false on a machine that keeps its own Neovim config */ -}}
+{{- $nvim := promptBoolOnce . "nvim" "Manage the Neovim config with chezmoi" true -}}
 sourceDir = {{ .chezmoi.sourceDir | quote }}
 
 [data]
     name = {{ $name | quote }}
     email = {{ $email | quote }}
     signingkey = {{ $signingkey | quote }}
+    nvim = {{ $nvim }}
 {{- if eq .chezmoi.os "darwin" }}
     os = "macos"
 {{- else if eq .chezmoi.os "linux" }}

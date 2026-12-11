@@ -1,0 +1,33 @@
+#!/usr/bin/env zsh
+# Test for dot_zshrc.d/worktrunk.zsh: _wt_repos finds the repos of ~/projects and of each client folder.
+# Run: zsh tests/worktrunk.test.zsh
+emulate -L zsh
+setopt err_return
+
+here=${0:A:h}
+fragment=$here/../dot_zshrc.d/worktrunk.zsh
+tmp=$(mktemp -d)
+trap 'rm -rf $tmp' EXIT
+
+# A stub wt, so the fragment does not return early and its shell init is empty.
+mkdir -p $tmp/bin
+print '#!/bin/sh' > $tmp/bin/wt && chmod +x $tmp/bin/wt
+
+p=$tmp/home/projects
+mkdir -p $p/ai-harness-config/.git $p/journal/.git \
+  $p/acme/repo-a/.git $p/acme/repo-b/.git $p/personal/hobby/.git $p/other/thing/.git
+print '# overlay' > $p/acme/AGENTS.md
+
+fail=0
+check() { # check <name> <expected> <actual>
+  if [[ $2 == $3 ]]; then print "ok   $1"; else print "FAIL $1\n  want: $2\n  got:  $3"; fail=1; fi
+}
+
+got=$(HOME=$tmp/home PATH=$tmp/bin:$PATH zsh -fc "source $fragment; _wt_repos" | sed "s|$p/||" | sort | tr '\n' ' ')
+check "repos of ~/projects and client folders" "acme/repo-a acme/repo-b ai-harness-config journal " "$got"
+
+got=$(HOME=$tmp/home PATH=$tmp/bin:$PATH zsh -fc "WT_ROOTS=($p/personal); source $fragment; _wt_repos" | sed "s|$p/||")
+check "a preset WT_ROOTS wins" "personal/hobby" "$got"
+
+(( fail == 0 )) && print "all tests passed"
+exit $fail

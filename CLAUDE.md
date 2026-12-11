@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Key Principle
 
-**Never execute commands automatically.** Always present commands for the user to run manually. This includes git operations, shell commands, and chezmoi operations. Show the command, explain what it does, then wait for the user.
+**Never change the live system.** Do not run `chezmoi apply`, `chezmoi init`, `chezmoi update`, or an install script. Show the command, explain what it does, then wait for the user.
+
+Git follows the handoff mode of `~/projects/AGENTS.md`: a task branch, a one-line commit, a push of the task branch, and a draft pull request. You can run the tests in `tests/`.
 
 ## What This Repo Is
 
@@ -76,7 +78,8 @@ Git identity (`.name`, `.email`, `.signingkey`) comes from `[data]` in `.chezmoi
 ├── dot_zshrc.tmpl                         # Zsh config (templated; sources ~/.zshrc.d/*.zsh)
 ├── dot_zshrc.d/                           # Modular zsh fragments (one file per tool)
 │   ├── opencode.zsh                       # opencode PATH + alias
-│   └── worktrunk.zsh                      # wt shell init + wta/wtj/wtprune cross-repo helpers
+│   └── worktrunk.zsh                      # wt shell init + wta/wtj/wtprune helpers (roots: ~/projects + client folders)
+├── tests/                                 # zsh tests for the fragments (ignored by chezmoi)
 ├── dot_p10k.zsh                           # Powerlevel10k prompt config
 ├── dot_gitconfig.tmpl                     # Git config (templated for credential helper)
 └── dot_config/
@@ -97,6 +100,15 @@ Git identity (`.name`, `.email`, `.signingkey`) comes from `[data]` in `.chezmoi
                 ├── avante.lua              # AI assistant (Anthropic Claude)
                 └── go.lua                  # Go-specific plugins
 ```
+
+## Data flags
+
+- `nvim` (`promptBoolOnce`, default `true`): `false` skips `~/.config/nvim` through `.chezmoiignore`. Use it on a
+  machine that keeps its own Neovim config.
+
+## Tests
+
+Run `zsh tests/<name>.test.zsh` for each file in `tests/`. Add a test when you change a shell fragment.
 
 ## run_once Script Pattern
 

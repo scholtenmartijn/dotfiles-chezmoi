@@ -2,8 +2,9 @@
 command -v wt >/dev/null || return
 eval "$(wt config shell init zsh)"
 
-# Repo parent folders to scan for cross-repo commands.
-WT_ROOTS=(~/projects/LEGO)
+# Repo parent folders to scan: ~/projects and each client folder (a folder with an AGENTS.md overlay).
+# Set WT_ROOTS before this file to override.
+(( ${+WT_ROOTS} )) || WT_ROOTS=(~/projects ~/projects/*/AGENTS.md(N:h))
 
 _wt_repos() { local d; for d in $^WT_ROOTS/*(N/); [[ -d $d/.git ]] && print -r -- $d; }
 

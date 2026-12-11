@@ -3,6 +3,13 @@ README.md
 AGENTS.md
 CLAUDE.md
 LICENSE
+tests
+
+# Neovim config: skip on a machine that keeps its own (data nvim = false).
+# A config without the key still gets the Neovim config.
+{{- if and (hasKey . "nvim") (not .nvim) }}
+.config/nvim
+{{- end }}
 
 # Ignore OS-specific files
 {{- if ne .chezmoi.os "darwin" }}
