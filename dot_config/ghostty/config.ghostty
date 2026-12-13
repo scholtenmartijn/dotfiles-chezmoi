@@ -2,7 +2,9 @@
 # Reload: cmd+shift+, (macOS) or ctrl+shift+, (Linux).
 theme = Catppuccin Mocha
 
-# Fixed window title. Ghostty ignores the titles that herdr and other programs send.
+# No title bar: herdr shows the name in its top bar. The window keeps its rounded corners.
+# Drag the window with option+click on its edge. The fixed title shows in window lists only.
+macos-titlebar-style = hidden
 title = "研ぎ澄ます togisumasu"
 
 # JetBrains Mono (the default font) at 14 for a wide screen.
@@ -20,5 +22,5 @@ desktop-notifications = true
 
 # A little space between the window edge and herdr.
 window-padding-x = 8
-window-padding-y = 6
+window-padding-y = 10,6
 window-padding-balance = true

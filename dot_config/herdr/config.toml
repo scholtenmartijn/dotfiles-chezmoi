@@ -7,9 +7,15 @@ onboarding = false
 name = "catppuccin"
 
 [ui]
-hide_tab_bar_when_single_tab = true
-tab_bar_position = "bottom"
-tab_bar_right = [{ type = "zoom" }, { type = "datetime", format = "%H:%M" }]
+# Top bar: tabs on the left, the session name and the time on the right.
+hide_tab_bar_when_single_tab = false
+tab_bar_position = "top"
+tab_bar_right = [
+  { type = "zoom" },
+  { type = "text", text = "研ぎ澄ます togisumasu" },
+  { type = "datetime", format = "%H:%M" },
+]
+tab_bar_right_separator = "  ·  "
 copy_on_select = false
 window_title = "{workspace}: {terminal_title}"
 # Sidebar is open at start; prefix+b toggles it.
