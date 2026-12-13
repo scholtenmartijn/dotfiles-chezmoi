@@ -1,4 +1,6 @@
-# Keybindings
+# togisumasu: keybindings
+
+Sharpen your tools. Start or attach to the session with `togi`.
 
 Prefix = `Ctrl+A` in herdr and tmux. Open this sheet: `prefix m`. Built-in key list: `prefix ?`.
 
@@ -27,7 +29,7 @@ Prefix = `Ctrl+A` in herdr and tmux. Open this sheet: `prefix m`. Built-in key l
 | `prefix i` | IDE layout: agent left, nvim top right, shell bottom right |
 | `prefix o` | Open the current directory in the file manager |
 | `prefix [` | Copy mode (`v` select, `y` copy) |
-| `prefix d` | Detach |
+| `prefix d` | Detach (reattach with `togi`) |
 | `prefix r` | Reload config |
 
 ## Neovim (leader = `Space`)
@@ -70,6 +72,7 @@ Files that an agent changes reload by themselves.
 | `Ctrl+R` | fzf: search history |
 | `z <dir>` / `zi` | Jump to a frequent directory (zoxide) |
 | `fcd` | fzf: go to a project directory |
+| `togi` | Start or attach to the togisumasu herdr session |
 | `wtj` | fzf: go to a worktree |
 | `wtd` | fzf: pick a worktree, review its branch vs main in nvim |
 | `wt step diff` | Print the branch diff (delta) in the current worktree |
