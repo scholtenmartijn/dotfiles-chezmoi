@@ -1,0 +1,57 @@
+#!/bin/bash
+set -e
+
+# Terminal stack: Ghostty, herdr, and the CLI tools that the configs use
+# (lazygit, zoxide, glow for the key cheatsheet, bat as its fallback).
+echo "=== Installing terminal tools ==="
+
+{{ if eq .chezmoi.os "darwin" -}}
+for pkg in lazygit zoxide glow bat herdr; do
+    if brew list "$pkg" &> /dev/null; then
+        echo "✓ $pkg already installed"
+    else
+        echo "Installing $pkg..."
+        brew install "$pkg"
+    fi
+done
+
+if [ -d /Applications/Ghostty.app ] || brew list --cask ghostty &> /dev/null; then
+    echo "✓ Ghostty already installed"
+else
+    echo "Installing Ghostty..."
+    brew install --cask ghostty
+fi
+
+{{ else if eq .chezmoi.os "linux" -}}
+{{ if or (eq .chezmoi.osRelease.id "arch") (eq (index .chezmoi.osRelease "idLike" | default "") "arch") -}}
+# The base script already ran pacman -Syu. Do not run pacman -Sy here.
+sudo pacman -S --needed --noconfirm ghostty lazygit zoxide glow bat
+{{ else -}}
+for pkg in zoxide bat; do
+    if dpkg -l "$pkg" &> /dev/null; then
+        echo "✓ $pkg already installed"
+    else
+        echo "Installing $pkg..."
+        sudo apt install -y "$pkg"
+    fi
+done
+# Ubuntu ships bat as batcat.
+if command -v batcat &> /dev/null && ! command -v bat &> /dev/null; then
+    mkdir -p "$HOME/.local/bin"
+    ln -sf "$(command -v batcat)" "$HOME/.local/bin/bat"
+fi
+command -v lazygit &> /dev/null || echo "⚠ lazygit: no apt package on all releases, see https://github.com/jesseduffield/lazygit#ubuntu"
+command -v glow &> /dev/null || echo "⚠ glow: optional, the key cheatsheet falls back to bat"
+command -v ghostty &> /dev/null || echo "⚠ Ghostty: no apt package, see https://ghostty.org/docs/install/binary (not needed on WSL)"
+{{ end -}}
+
+# herdr: no distro package. The official installer puts one binary in ~/.local/bin.
+if command -v herdr &> /dev/null || [ -x "$HOME/.local/bin/herdr" ]; then
+    echo "✓ herdr already installed"
+else
+    echo "Installing herdr..."
+    curl -fsSL https://herdr.dev/install.sh | sh
+fi
+{{ end -}}
+
+echo "✓ Terminal tools installed"

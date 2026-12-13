@@ -75,32 +75,36 @@ Git identity (`.name`, `.email`, `.signingkey`) comes from `[data]` in `.chezmoi
 ├── run_once_install-neovim.sh.tmpl        # Neovim + build from source
 ├── run_once_install-opencode.sh.tmpl      # opencode AI agent (--no-modify-path)
 ├── run_once_install-worktrunk.sh.tmpl     # worktrunk `wt` (brew/pacman/cargo; no shell install)
+├── run_once_install-terminal.sh.tmpl      # Ghostty, herdr, lazygit, zoxide, glow, bat
+├── dot_local/bin/                         # keys (cheatsheet), ide (layout), herdr-move-workspace
 ├── dot_zshrc.tmpl                         # Zsh config (templated; sources ~/.zshrc.d/*.zsh)
 ├── dot_zshrc.d/                           # Modular zsh fragments (one file per tool)
 │   ├── opencode.zsh                       # opencode PATH + alias
 │   ├── harness.zsh                        # `todo <text>`: harness todo (inbox capture)
-│   └── worktrunk.zsh                      # wt shell init + wta/wtj/wtprune helpers (roots: ~/projects + client folders)
+│   ├── worktrunk.zsh                      # wt shell init + wta/wtj/wtprune helpers (roots: ~/projects + client folders)
+│   ├── zoxide.zsh                         # zoxide init (`z`, `zi`)
+│   └── fzf-nav.zsh                        # `fcd`: fzf over the repos below FCD_ROOTS
 ├── tests/                                 # zsh tests for the fragments (ignored by chezmoi)
 ├── dot_p10k.zsh                           # Powerlevel10k prompt config
 ├── dot_gitconfig.tmpl                     # Git config (templated for credential helper)
 └── dot_config/
-    ├── alacritty/alacritty.toml           # Terminal: Tokyo Night theme, MesloLGS NF
+    ├── ghostty/config.ghostty             # Terminal: default look + Catppuccin Mocha
+    ├── herdr/config.toml                  # Local agent workspace manager, prefix Ctrl+A
+    ├── tmux/tmux.conf                     # tmux for SSH: same keys and theme as herdr
+    ├── keys/keys.md                       # Key cheatsheet for all tools (prefix m). Update it with each key change.
+    ├── lazygit/config.yml                 # lazygit with delta pager
     ├── worktrunk/config.toml              # wt worktree path (not .tmpl: {{ }} is wt syntax)
     ├── hypr/                              # Hyprland (Linux only, native Lua config; CachyOS + Noctalia)
     │   ├── hyprland.lua                   # Entry point, requires config/*.lua in order
     │   └── config/binds.lua               # Keybindings: mirrors dot_aerospace.toml with SUPER instead of Alt
-    └── nvim/
-        ├── init.lua                        # Bootstraps lazy.nvim, sets leader key
-        └── lua/
-            ├── config/options.lua          # Neovim options
-            ├── config/keymaps.lua          # Key mappings (leader = Space)
-            ├── config/harness.lua          # <leader>it: prompt, then harness todo
-            └── plugins/
-                ├── init.lua                # Plugin list (lazy.nvim)
-                ├── lsp.lua                 # LSP: Go, Python, YAML, Lua, Terraform, Bash
-                ├── formatting.lua          # conform.nvim (format-on-save)
-                ├── avante.lua              # AI assistant (Anthropic Claude)
-                └── go.lua                  # Go-specific plugins
+    └── nvim/                              # Based on craftzdog/dotfiles. Viewer for agent diffs + markdown editor
+        ├── init.lua                       # Loads martijn.config.* then martijn.plugins
+        ├── after/lsp/lua_ls.lua
+        └── lua/martijn/
+            ├── config/                    # options (leader = Space), keymaps, autocmds (auto reload), harness
+            ├── plugins/init.lua           # Plugin list (vim.pack, Neovim >= 0.12)
+            ├── plugins/*.lua              # ui, editor, lsp, treesitter, util, keymaps
+            └── utils/                     # icons, lualine, tabline, lazygit, editor helpers
 ```
 
 ## Data flags

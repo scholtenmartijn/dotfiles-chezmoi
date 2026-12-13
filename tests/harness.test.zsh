@@ -36,12 +36,12 @@ check "todo without text still calls harness (it prints the usage error)" "todo"
 if (( $+commands[nvim] )); then
   rm -f $tmp/args
   PATH=$tmp/bin:$PATH nvim --headless -u NONE --cmd "set rtp+=$nvimdir" \
-    -c "lua require('config.harness').todo('fix the \"flaky\" test')" -c "qa!" >/dev/null 2>&1
+    -c "lua require('martijn.config.harness').todo('fix the \"flaky\" test')" -c "qa!" >/dev/null 2>&1
   check "nvim todo calls harness with one text argument" "todo|fix the \"flaky\" test" "$(paste -sd'|' $tmp/args 2>/dev/null)"
 
   rm -f $tmp/args
   PATH=$tmp/bin:$PATH nvim --headless -u NONE --cmd "set rtp+=$nvimdir" \
-    -c "lua require('config.harness').todo('   ')" -c "qa!" >/dev/null 2>&1
+    -c "lua require('martijn.config.harness').todo('   ')" -c "qa!" >/dev/null 2>&1
   check "nvim todo ignores empty text" "absent" "$([[ -e $tmp/args ]] && print present || print absent)"
 else
   print "skip nvim tests: nvim not installed"

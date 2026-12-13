@@ -1,0 +1,23 @@
+#!/bin/bash
+# IDE layout: the current pane (the agent) stays left. Right: nvim on top, a shell below.
+# Works in herdr and in tmux. Bound to prefix+i in both.
+set -eu
+
+if [ "${HERDR_ENV:-}" = "1" ]; then
+  # --ratio is the share that the original pane keeps.
+  agent="${HERDR_ACTIVE_PANE_ID:-$(herdr pane neighbor --direction left --current | jq -r '.result.neighbor.pane_id')}"
+  editor=$(herdr pane split "$agent" --direction right --ratio 0.45 --focus | jq -r '.result.pane.pane_id')
+  herdr pane split "$editor" --direction down --ratio 0.75 >/dev/null
+  exit
+fi
+
+if [ -n "${TMUX:-}" ]; then
+  tmux split-window -h -l 55% -c "#{pane_current_path}"
+  tmux split-window -v -l 25% -c "#{pane_current_path}"
+  tmux select-pane -U
+  tmux send-keys "nvim" Enter
+  exit
+fi
+
+echo "ide: run this inside herdr or tmux" >&2
+exit 1

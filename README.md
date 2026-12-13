@@ -31,7 +31,7 @@ Test: `zsh tests/worktrunk.test.zsh`.
 
 ## Inbox capture (harness)
 
-`todo <text>` (`dot_zshrc.d/harness.zsh`) and `<leader>it` in Neovim (`config/harness.lua`) add one line to the
+`todo <text>` (`dot_zshrc.d/harness.zsh`) and `<leader>it` in Neovim (`martijn/config/harness.lua`) add one line to the
 inbox of the current client with `harness todo`. The `harness` binary comes from ai-harness-config
 (`install.sh`). Test: `zsh tests/harness.test.zsh`.
 
@@ -44,7 +44,7 @@ To reset chezmoi and start fresh (useful for testing):
 rm -rf ~/.local/share/chezmoi ~/.config/chezmoi
 
 # Remove applied dotfiles (optional - be careful!)
-rm -rf ~/.zshrc ~/.p10k.zsh ~/.gitconfig ~/.config/nvim ~/.config/alacritty
+rm -rf ~/.zshrc ~/.p10k.zsh ~/.gitconfig ~/.config/nvim ~/.config/ghostty ~/.config/herdr ~/.config/tmux
 
 # Re-initialize from local repo (from your dotfiles-chezmoi directory)
 chezmoi init --apply .
@@ -110,7 +110,7 @@ gpgconf --kill gpg-agent
 ```
 
 ### 3. MesloLGS NF Font
-Required for Powerlevel10k and Alacritty. Installed automatically by the Neovim script (download from [powerlevel10k-media](https://github.com/romkatv/powerlevel10k-media) on Ubuntu, `ttf-meslo-nerd` via pacman on CachyOS/Arch, `font-meslo-lg-nerd-font` cask on macOS).
+Required for Powerlevel10k in other terminals (Ghostty ships its own Nerd Font symbols). Installed automatically by the Neovim script (download from [powerlevel10k-media](https://github.com/romkatv/powerlevel10k-media) on Ubuntu, `ttf-meslo-nerd` via pacman on CachyOS/Arch, `font-meslo-lg-nerd-font` cask on macOS).
 
 ### 4. Install Chezmoi
 ```bash
@@ -133,7 +133,7 @@ This will:
 3. Install and configure Oh-My-Zsh with Powerlevel10k
 4. Install development tools (kubectl, docker, azure-cli, aws-cli, claude-code)
 5. Install and configure Neovim with LSP, treesitter, and plugins
-6. Configure Alacritty terminal (Tokyo Night theme)
+6. Install Ghostty, herdr, lazygit, zoxide, glow and bat (`run_once_install-terminal.sh.tmpl`)
 7. Install AeroSpace tiling window manager (macOS)
 8. Install Karabiner-Elements key remapping (macOS)
 9. Apply all dotfiles (including the Hyprland config on Linux)
@@ -161,7 +161,12 @@ Then **log out and log back in** (or reboot) for the change to take effect.
 ## What's Included
 
 ### Terminal
-- **Alacritty** - GPU-accelerated terminal with Tokyo Night theme
+- **Ghostty** - Terminal, default look (JetBrains Mono) with Catppuccin Mocha
+- **herdr** - Local workspace manager for agents (panes, tabs, workspaces, agent status sidebar), prefix `Ctrl+A`
+- **tmux** - For SSH and remote hosts, same keys and theme as herdr
+- **Key cheatsheet** - `prefix m` in herdr and tmux opens `~/.config/keys/keys.md`
+- **lazygit + delta** - Side-by-side diffs, Catppuccin Mocha
+- **zoxide** (`z`, `zi`) and **`fcd`** (fzf over the repos in `~/projects`)
 - **Oh-My-Zsh** with Powerlevel10k theme
 - Plugins: git, kubectl, kubectx, docker, terraform, aws, azure, zsh-autosuggestions, zsh-syntax-highlighting
 - Useful aliases for kubectl, terraform, docker, git, and more
@@ -183,18 +188,16 @@ Then **log out and log back in** (or reboot) for the change to take effect.
 - **Hyprland** - Wayland compositor config (native Lua, CachyOS + Noctalia); keybindings mirror AeroSpace with Super instead of Alt. Config only, Hyprland itself comes with the CachyOS install.
 
 ### Neovim Features
-- **Plugin Manager**: lazy.nvim
+Based on [craftzdog/dotfiles](https://github.com/craftzdog/dotfiles). Neovim here is a viewer for agent diffs and an
+editor for markdown, not a full IDE.
+- **Plugin Manager**: built-in `vim.pack` (Neovim 0.12 or later)
 - **Theme**: Catppuccin Mocha
-- **File Explorer**: nvim-tree
-- **Fuzzy Finder**: Telescope
-- **Git Integration**: gitsigns, fugitive
-- **LSP Support**: Go, Python, YAML, Lua, Terraform, Docker, Bash
-- **Auto-completion**: nvim-cmp with snippets
-- **Formatting**: conform.nvim with format-on-save
-- **Linting**: nvim-lint
-- **AI Assistant**: avante.nvim (Claude integration)
-- **Debugging**: nvim-dap with Go support
-- **Treesitter**: Syntax highlighting and code navigation
+- **Diff review**: codediff.nvim, mini.diff overlay, gitsigns, snacks hunk picker
+- **Auto reload**: files that an agent changes reload by themselves
+- **Markdown**: render-markdown.nvim, wrap and spell check
+- **Pickers**: snacks.nvim; **File Explorer**: oil.nvim; **Key hints**: which-key
+- **LSP** (navigation and diagnostics): Go, Python, YAML, Terraform, Lua, Bash, Markdown
+- **Formatting**: conform.nvim, manual only (`<leader>f`)
 
 ### Key Aliases
 ```bash
@@ -207,51 +210,10 @@ tf      -> terraform
 dc      -> docker compose
 ```
 
-## Neovim Keybindings
+## Keybindings
 
-### General
-| Key | Action |
-|-----|--------|
-| `<Space>` | Leader key |
-| `<leader>w` | Save file |
-| `<leader>q` | Quit |
-| `jk` | Exit insert mode |
-
-### File Navigation
-| Key | Action |
-|-----|--------|
-| `<leader>ee` | Toggle file explorer |
-| `<leader>ff` | Find files |
-| `<leader>fg` | Live grep |
-| `<leader>fb` | Find buffers |
-| `<leader>fr` | Recent files |
-
-### LSP
-| Key | Action |
-|-----|--------|
-| `gd` | Go to definition |
-| `gr` | Go to references |
-| `K` | Hover documentation |
-| `<leader>rn` | Rename |
-| `<leader>ca` | Code action |
-| `<leader>f` | Format |
-
-### Git
-| Key | Action |
-|-----|--------|
-| `<leader>hs` | Stage hunk |
-| `<leader>hr` | Reset hunk |
-| `<leader>hp` | Preview hunk |
-| `<leader>hb` | Blame line |
-
-### Debugging
-| Key | Action |
-|-----|--------|
-| `<leader>db` | Toggle breakpoint |
-| `<leader>dc` | Continue |
-| `<leader>di` | Step into |
-| `<leader>do` | Step over |
-| `<leader>du` | Toggle DAP UI |
+All keys for herdr, tmux, Neovim, zsh and Ghostty are in [`dot_config/keys/keys.md`](dot_config/keys/keys.md).
+Open it with `prefix m` in herdr or tmux, or run `keys`.
 
 ## Customization
 
@@ -288,12 +250,6 @@ System Settings → Keyboard → Keyboard Shortcuts → Input Sources
 Grant accessibility permissions when prompted:
 ```
 System Settings → Privacy & Security → Accessibility → Enable Karabiner components
-```
-
-### Avante.nvim (AI Assistant)
-Set your Anthropic API key:
-```bash
-export ANTHROPIC_API_KEY="your-api-key"
 ```
 
 ### AeroSpace (macOS Tiling Window Manager)
@@ -343,29 +299,31 @@ Edit `~/.gitconfig` to set your email and GPG signing key.
 ├── run_once_install-karabiner.sh.tmpl
 ├── run_once_install-aerospace.sh.tmpl
 ├── run_once_install-opencode.sh.tmpl
+├── run_once_install-terminal.sh.tmpl  # Ghostty, herdr, lazygit, zoxide, glow, bat
+├── dot_local/bin/               # keys, ide, herdr-move-workspace
 ├── dot_zshrc.tmpl               # Zsh configuration (sources ~/.zshrc.d/*.zsh)
 ├── dot_zshrc.d/                 # Modular zsh fragments (one file per tool)
-│   └── opencode.zsh
+│   ├── opencode.zsh
+│   ├── zoxide.zsh
+│   └── fzf-nav.zsh              # fcd
 ├── dot_p10k.zsh                 # Powerlevel10k config
 ├── dot_gitconfig.tmpl           # Git configuration
 ├── dot_aerospace.toml           # AeroSpace tiling WM config
 └── dot_config/
-    ├── alacritty/
-    │   └── alacritty.toml           # Terminal config (Tokyo Night)
+    ├── ghostty/config.ghostty       # Terminal (Catppuccin Mocha)
+    ├── herdr/config.toml            # Agent workspace manager (prefix Ctrl+A)
+    ├── tmux/tmux.conf               # tmux for SSH, same keys as herdr
+    ├── keys/keys.md                 # Key cheatsheet (prefix m)
+    ├── lazygit/config.yml           # lazygit with delta
     ├── karabiner/
     │   └── karabiner.json           # Key remapping (Linux-style shortcuts)
     └── nvim/
         ├── init.lua
-        └── lua/
-            ├── config/
-            │   ├── options.lua
-            │   └── keymaps.lua
-            └── plugins/
-                ├── init.lua
-                ├── lsp.lua
-                ├── formatting.lua
-                ├── avante.lua
-                └── go.lua
+        ├── after/lsp/lua_ls.lua
+        └── lua/martijn/
+            ├── config/              # options, keymaps, autocmds, harness
+            ├── plugins/             # vim.pack list and setup (ui, editor, lsp, treesitter, keymaps)
+            └── utils/               # lualine, tabline, lazygit, editor helpers
 ```
 
 ## Supported Platforms

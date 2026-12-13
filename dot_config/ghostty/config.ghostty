@@ -1,0 +1,13 @@
+# Ghostty: default look (JetBrains Mono, opaque, native titlebar) with Catppuccin Mocha.
+# Reload: cmd+shift+, (macOS) or ctrl+shift+, (Linux).
+theme = Catppuccin Mocha
+
+# Left Option acts as Alt for herdr, tmux, zsh and nvim. Right Option types symbols.
+macos-option-as-alt = left
+
+# Send the shell integration and terminfo to SSH hosts, so tmux there works well.
+shell-integration-features = ssh-env,ssh-terminfo
+
+bell-features = no-system
+copy-on-select = clipboard
+desktop-notifications = true
