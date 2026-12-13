@@ -19,7 +19,8 @@ Prefix = `Ctrl+A` in herdr and tmux. Open this sheet: `prefix m`. Built-in key l
 | `Ctrl+Shift+Up/Down` | Move workspace in sidebar (herdr) |
 | `prefix u` | Go to workspace, tab or agent |
 | `prefix b` | Toggle sidebar with agent status (herdr) |
-| `prefix Shift+n` | New workspace (herdr) |
+| `prefix Shift+n` | New workspace, asks for a name (herdr) |
+| `prefix Shift+w` | Rename workspace (herdr) |
 | `prefix Shift+o` | Jump to the agent that sent the last notification (herdr) |
 | `prefix g` | lazygit |
 | `prefix i` | IDE layout: agent left, nvim top right, shell bottom right |
