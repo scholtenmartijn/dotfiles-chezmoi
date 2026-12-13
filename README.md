@@ -247,7 +247,8 @@ Provides Linux-style keyboard shortcuts on macOS. The rules match the left and t
 | Shortcut | Action |
 |----------|--------|
 | `Ctrl+C` | Copy (everywhere) |
-| `Ctrl+V` | Paste (everywhere) |
+| `Ctrl+V` | Paste (not in terminals: there Ctrl+V goes to the app, so Claude Code can paste a screenshot) |
+| `Ctrl+Shift+V` | Paste text in terminals |
 | `Ctrl+X` | Cut (everywhere) |
 | `Ctrl+Space` | Spotlight / search |
 | `Cmd+C` | SIGINT in terminals (stop process) |

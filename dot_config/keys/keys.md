@@ -86,3 +86,5 @@ Files that an agent changes reload by themselves.
 | `Cmd+Shift+,` | Reload config |
 | `Cmd+Shift+P` | Command palette |
 | Left `Option` | Alt (for herdr, tmux, nvim) |
+| `Ctrl+V` | Paste a clipboard screenshot into Claude Code |
+| `Ctrl+Shift+V` | Paste text |

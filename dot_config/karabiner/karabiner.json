@@ -5,7 +5,7 @@
       "complex_modifications": {
         "rules": [
           {
-            "description": "Ctrl+C/V/X to Cmd+C/V/X everywhere (Linux-style copy/paste/cut)",
+            "description": "Ctrl+C/V/X to Cmd+C/V/X (Linux-style copy/paste/cut; Ctrl+V not in terminals)",
             "manipulators": [
               {
                 "type": "basic",
@@ -37,6 +37,12 @@
                     "key_code": "v",
                     "modifiers": ["left_command"]
                   }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": ["^com\\.apple\\.Terminal$", "^com\\.googlecode\\.iterm2$", "^org\\.alacritty$", "^net\\.kovidgoyal\\.kitty$", "^com\\.mitchellh\\.ghostty$"]
+                  }
                 ]
               },
               {
@@ -52,6 +58,32 @@
                   {
                     "key_code": "x",
                     "modifiers": ["left_command"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "description": "Ctrl+Shift+V to Cmd+V in terminals (paste text; Ctrl+V goes to the app, e.g. a Claude Code screenshot paste)",
+            "manipulators": [
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "v",
+                  "modifiers": {
+                    "mandatory": ["control", "shift"]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "v",
+                    "modifiers": ["left_command"]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_if",
+                    "bundle_identifiers": ["^com\\.apple\\.Terminal$", "^com\\.googlecode\\.iterm2$", "^org\\.alacritty$", "^net\\.kovidgoyal\\.kitty$", "^com\\.mitchellh\\.ghostty$"]
                   }
                 ]
               }
