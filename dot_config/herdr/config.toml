@@ -1,0 +1,126 @@
+# herdr: local terminal workspace manager for agents. Based on craftzdog/dotfiles.
+# Docs: https://herdr.dev/tui/docs/config-reference/
+# prefix+? shows the herdr key list. prefix+m shows the full cheatsheet (~/.config/keys/keys.md).
+onboarding = false
+
+[theme]
+name = "catppuccin"
+
+[ui]
+pane_gaps = false
+hide_tab_bar_when_single_tab = true
+tab_bar_position = "bottom"
+copy_on_select = false
+# Sidebar is collapsed at start; prefix+b toggles it.
+sidebar_start_collapsed = true
+sidebar_width = 24
+window_title = "{workspace}: {terminal_title}"
+
+# Show the Claude session summary (its terminal title) and not only the agent name.
+[ui.sidebar.agents.rows_by_agent]
+claude = [["state_icon", "machine", "workspace", "tab"], ["terminal_title_stripped"]]
+
+[ui.sound.agents]
+claude = "off"
+
+[terminal]
+new_cwd = "follow"
+
+[keys]
+# Same prefix as tmux. Ctrl+T stays the fzf file picker in zsh.
+prefix = "ctrl+a"
+
+reload_config = "prefix+r"
+resize_mode = "prefix+shift+r"
+detach = "prefix+d"
+rename_tab = "prefix+comma"
+close_tab = "prefix+&"
+copy_mode = "prefix+["
+last_pane = "prefix+;"
+goto = "prefix+u"
+open_notification_target = "prefix+shift+o"
+
+# Tabs
+move_tab_previous = "ctrl+shift+left"
+move_tab_next = "ctrl+shift+right"
+
+# Panes: vim keys, with or without the prefix
+focus_pane_left = ["prefix+h", "ctrl+shift+h"]
+focus_pane_down = ["prefix+j", "ctrl+shift+j"]
+focus_pane_up = ["prefix+k", "ctrl+shift+k"]
+focus_pane_right = ["prefix+l", "ctrl+shift+l"]
+
+# Workspaces (one for each project or task)
+previous_workspace = ["ctrl+shift+[", "ctrl+{"]
+next_workspace = ["ctrl+shift+]", "ctrl+}"]
+
+# Splits
+split_vertical = ["prefix+|", "prefix+%", "prefix+backslash"]
+split_horizontal = ["prefix+minus", 'prefix+"', "prefix+_"]
+
+# Cheatsheet for herdr, tmux, Ghostty, nvim and zsh
+[[keys.command]]
+key = "prefix+m"
+type = "popup"
+width = "85%"
+height = "85%"
+command = '"$HOME/.local/bin/keys"'
+
+# Open the current directory in the file manager
+[[keys.command]]
+key = "prefix+o"
+type = "shell"
+command = 'if command -v open >/dev/null; then open "$HERDR_ACTIVE_PANE_CWD"; else xdg-open "$HERDR_ACTIVE_PANE_CWD"; fi'
+
+# Close all other panes in the current tab
+[[keys.command]]
+key = "prefix+e"
+type = "shell"
+command = '''herdr pane list | jq -r --arg t "$HERDR_ACTIVE_TAB_ID" --arg p "$HERDR_ACTIVE_PANE_ID" '.result.panes[] | select(.tab_id == $t and .pane_id != $p) | .pane_id' | xargs -n1 herdr pane close'''
+
+# lazygit in a temporary zoomed pane
+[[keys.command]]
+key = "prefix+g"
+type = "pane"
+command = 'cd "$HERDR_ACTIVE_PANE_CWD" && lazygit'
+
+# IDE layout: agent left, nvim and shells right
+[[keys.command]]
+key = "prefix+i"
+type = "shell"
+command = '"$HOME/.local/bin/ide"'
+
+# Resize panes
+[[keys.command]]
+key = "prefix+shift+h"
+type = "shell"
+command = 'herdr pane resize --direction left --pane "$HERDR_ACTIVE_PANE_ID"'
+
+[[keys.command]]
+key = "prefix+shift+j"
+type = "shell"
+command = 'herdr pane resize --direction down --pane "$HERDR_ACTIVE_PANE_ID"'
+
+[[keys.command]]
+key = "prefix+shift+k"
+type = "shell"
+command = 'herdr pane resize --direction up --pane "$HERDR_ACTIVE_PANE_ID"'
+
+[[keys.command]]
+key = "prefix+shift+l"
+type = "shell"
+command = 'herdr pane resize --direction right --pane "$HERDR_ACTIVE_PANE_ID"'
+
+# Move the current workspace up or down in the sidebar
+[[keys.command]]
+key = "ctrl+shift+up"
+type = "shell"
+command = '"$HOME/.local/bin/herdr-move-workspace" up'
+
+[[keys.command]]
+key = "ctrl+shift+down"
+type = "shell"
+command = '"$HOME/.local/bin/herdr-move-workspace" down'
+
+[experimental]
+pane_history = true

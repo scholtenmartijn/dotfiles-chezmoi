@@ -73,15 +73,6 @@ else
     echo "✓ Claude Code already installed"
 fi
 
-# Install Alacritty
-if ! command -v alacritty &> /dev/null; then
-    echo "Installing Alacritty..."
-    sudo add-apt-repository -y ppa:aslatter/ppa
-    sudo apt update
-    sudo apt install -y alacritty
-else
-    echo "✓ Alacritty already installed"
-fi
 
 {{ else if or (eq .chezmoi.osRelease.id "arch") (eq (index .chezmoi.osRelease "idLike" | default "") "arch") }}
 
@@ -135,13 +126,6 @@ else
     echo "✓ Claude Code already installed"
 fi
 
-# Install Alacritty
-if ! command -v alacritty &> /dev/null; then
-    echo "Installing Alacritty..."
-    sudo pacman -S --needed --noconfirm alacritty
-else
-    echo "✓ Alacritty already installed"
-fi
 
 {{ end }}
 {{ else if eq .chezmoi.os "darwin" }}
@@ -195,13 +179,6 @@ else
     echo "✓ Claude Code already installed"
 fi
 
-# Install Alacritty
-if ! command -v alacritty &> /dev/null; then
-    echo "Installing Alacritty..."
-    brew install --cask alacritty
-else
-    echo "✓ Alacritty already installed"
-fi
 
 {{ end }}
 

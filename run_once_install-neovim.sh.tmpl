@@ -116,7 +116,7 @@ else
     echo "✓ Go already installed"
 fi
 
-# Install Nerd Fonts (packaged; provides the "MesloLGS Nerd Font" family used by alacritty.toml)
+# Install Nerd Fonts (packaged; provides the "MesloLGS Nerd Font" family for Powerlevel10k)
 if fc-list 2>/dev/null | grep -q "MesloLGS Nerd Font"; then
     echo "✓ MesloLGS Nerd Font already installed"
 else
@@ -175,5 +175,10 @@ else
 fi
 
 {{ end }}
+
+# The config loads plugins with vim.pack, which needs Neovim 0.12 or later.
+if ! nvim --headless -c 'if has("nvim-0.12") | qa | else | cq | endif' 2>/dev/null; then
+    echo "⚠ Neovim is older than 0.12: the config needs vim.pack. Upgrade Neovim."
+fi
 
 echo "✓ Neovim and dependencies installed successfully"

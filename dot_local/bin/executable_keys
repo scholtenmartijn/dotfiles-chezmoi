@@ -1,0 +1,10 @@
+#!/bin/sh
+# Show the keybinding cheatsheet. Used by herdr and tmux (prefix+m).
+file="$HOME/.config/keys/keys.md"
+if command -v glow >/dev/null 2>&1; then
+  exec glow -p "$file"
+elif command -v bat >/dev/null 2>&1; then
+  exec bat --style=plain --paging=always --language=markdown "$file"
+else
+  exec less "$file"
+fi
