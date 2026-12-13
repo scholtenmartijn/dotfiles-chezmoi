@@ -27,7 +27,8 @@ chsh -s $(which zsh)
 
 `wta`, `wtj` and `wtprune` (`dot_zshrc.d/worktrunk.zsh`) scan `~/projects` and each client folder: a folder
 below `~/projects` with an `AGENTS.md` overlay. Set `WT_ROOTS` before the fragment loads to override.
-Test: `zsh tests/worktrunk.test.zsh`.
+When `harness` (ai-harness-config) is installed, `wtprune` runs `harness cleanup` with its arguments, for
+example `wtprune --dry-run`. That also archives the finished harness runs. Test: `zsh tests/worktrunk.test.zsh`.
 
 ## Inbox capture (harness)
 

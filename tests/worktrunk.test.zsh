@@ -1,5 +1,5 @@
 #!/usr/bin/env zsh
-# Test for dot_zshrc.d/worktrunk.zsh: _wt_repos finds the repos of ~/projects and of each client folder.
+# Tests for dot_zshrc.d/worktrunk.zsh: _wt_repos finds the repos of ~/projects and client folders; wtprune.
 # Run: zsh tests/worktrunk.test.zsh
 emulate -L zsh
 setopt err_return
@@ -51,6 +51,17 @@ check "wtj goes to the picked worktree" "${p:A}/acme/.worktrees/repo-a/feat" "${
 
 HOME=$tmp/home PATH=$tmp/bin:$PATH zsh -fc "source $fragment; wtd" >/dev/null 2>&1
 check "wtd passes the picked worktree to review" "$p/acme/.worktrees/repo-a/feat" "$(cat $tmp/review.args 2>/dev/null)"
+
+# wtprune calls harness cleanup with its arguments when harness is installed.
+mkdir -p $tmp/hbin
+print "#!/bin/sh\necho \"harness \$*\" > $tmp/harness-args" > $tmp/hbin/harness && chmod +x $tmp/hbin/harness
+HOME=$tmp/home PATH=$tmp/hbin:$tmp/bin:$PATH zsh -fc "source $fragment; wtprune --dry-run" >/dev/null 2>&1
+check "wtprune calls harness cleanup" "harness cleanup --dry-run" "$(cat $tmp/harness-args 2>/dev/null)"
+
+# Without harness, wtprune runs wt in each repo.
+print "#!/bin/sh\necho \"wt \$*\" >> $tmp/wt-args" > $tmp/bin/wt
+HOME=$tmp/home PATH=$tmp/bin:/usr/bin:/bin zsh -fc "source $fragment; wtprune" >/dev/null 2>&1
+check "wtprune without harness falls back to wt" "4" "$(grep -c 'step prune' $tmp/wt-args 2>/dev/null)"
 
 (( fail == 0 )) && print "all tests passed"
 exit $fail

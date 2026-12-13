@@ -33,8 +33,9 @@ wtd() {
   review "$p"
 }
 
-# Remove merged worktrees and branches in all repos.
+# Remove merged worktrees and branches in all repos. harness cleanup also archives finished runs.
 wtprune() {
+  if (( $+commands[harness] )); then harness cleanup "$@"; return; fi
   local r
   for r in $(_wt_repos); do
     print "== ${r:t}"
