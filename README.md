@@ -5,6 +5,28 @@
 
 Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/).
 
+## Why: togisumasu
+
+**研ぎ澄ます (togisumasu)** is Japanese for "to sharpen, to hone to a fine edge". A craftsman sharpens their
+tools before the work and between the work, because sharp tools make good work easy and dull tools make every
+cut a fight. The sharpening never ends: it is part of the craft.
+
+My way of working changed. AI agents write most of the code now. My work is to give direction, read the
+diffs, and correct the course. These dotfiles sharpen my tools for that work:
+
+- **One place to work.** Ghostty runs herdr, and herdr runs the agents side by side, one workspace for each
+  task. The sidebar shows which agent works, which one waits for me, and which one is done.
+- **Review first.** Neovim is a tool to read diffs, not a full IDE. `wtd`, `Space dm` and `Ctrl+A Shift+D`
+  show a branch like the "Files changed" view of a pull request, on my machine.
+- **The same keys everywhere.** herdr locally and tmux over SSH use the same prefix (`Ctrl+A`) and keys. One
+  cheatsheet (`Ctrl+A m`) shows all of them.
+- **Calm and readable.** One theme (Catppuccin Mocha), clear borders between panes, and no noise.
+
+Each change is small and goes in through a pull request. When something feels dull in daily work, I sharpen
+it here. The start is inspired by [craftzdog/dotfiles](https://github.com/craftzdog/dotfiles).
+
+Start the session with `togi`.
+
 ## Quick Install (From Scratch)
 
 Bootstrap a new machine with a single command:
