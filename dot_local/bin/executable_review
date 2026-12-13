@@ -1,0 +1,10 @@
+#!/bin/sh
+# review [dir]: open the branch of a worktree in nvim CodeDiff, like the "Files changed" view of a PR.
+# Used by wtd (zsh) and prefix+shift+d (herdr).
+dir="${1:-.}"
+cd "$dir" || exit 1
+if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  echo "review: $dir is not a git work tree" >&2
+  exit 1
+fi
+exec nvim -c "lua require('martijn.utils.review').branch()"

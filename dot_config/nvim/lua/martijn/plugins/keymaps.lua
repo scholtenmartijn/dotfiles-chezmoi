@@ -241,6 +241,13 @@ map({
 -- CodeDiff
 map({
 	{ "<leader>dv", "<cmd>CodeDiff<cr>", desc = "Toggle CodeDiff" },
+	{
+		"<leader>dm",
+		function()
+			require("martijn.utils.review").branch()
+		end,
+		desc = "Review branch vs main (PR view)",
+	},
 	-- File history
 	{ "<leader>dh", "<cmd>CodeDiff history %<cr>", desc = "File history (current file)" },
 	{ "<leader>dH", "<cmd>CodeDiff history<cr>", desc = "File history (repo)" },
