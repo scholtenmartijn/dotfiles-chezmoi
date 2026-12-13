@@ -15,10 +15,10 @@ function M.setup()
 	end
 	local colors = palettes.get_palette("mocha")
 
-	-- Active tab: mauve background, dark text
+	-- Active tab: peach background, dark text
 	vim.api.nvim_set_hl(0, "TabLineActive", {
 		fg = colors.crust,
-		bg = colors.mauve,
+		bg = colors.peach,
 		bold = true,
 	})
 
@@ -28,9 +28,9 @@ function M.setup()
 		bg = colors.surface0,
 	})
 
-	-- Separator for active tab (mauve foreground, transparent background)
+	-- Separator for active tab (peach foreground, transparent background)
 	vim.api.nvim_set_hl(0, "TabLineSepActive", {
-		fg = colors.mauve,
+		fg = colors.peach,
 		bg = "NONE",
 	})
 

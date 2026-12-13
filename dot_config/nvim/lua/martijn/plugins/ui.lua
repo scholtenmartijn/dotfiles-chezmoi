@@ -156,6 +156,9 @@ require("lualine").setup({
 	},
 })
 
+-- Pink badge for a modified buffer in incline (Catppuccin Mocha pink on crust).
+vim.api.nvim_set_hl(0, "InclineModified", { fg = "#11111b", bg = "#f5c2e7", bold = true })
+
 require("incline").setup({
 	window = {
 		margin = { vertical = 0, horizontal = 1 },
@@ -166,11 +169,11 @@ require("incline").setup({
 	},
 	render = function(props)
 		local filename = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(props.buf), ":t")
-		if vim.bo[props.buf].modified then
-			filename = "[+] " .. filename
-		end
-
 		local icon, hl = MiniIcons.get("file", filename)
+		-- A modified buffer gets a pink badge, as a hint of color.
+		if vim.bo[props.buf].modified then
+			return { { " [+] " .. icon .. " " .. filename .. " ", group = "InclineModified" } }
+		end
 		return { { icon, group = hl }, { " " }, { filename } }
 	end,
 })
