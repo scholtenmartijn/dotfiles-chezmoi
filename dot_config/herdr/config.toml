@@ -42,8 +42,8 @@ accent = "#b4befe"
 [ui.sidebar.spaces]
 row_gap = 1
 rows = [
-  ["state_icon", { token = "workspace", fg = "#fab387", bold = true }],
-  [{ token = "branch", fg = "#f5c2e7" }, "git_status"],
+  ["state_icon", { token = "workspace", fg = "#89b4fa", bold = true }],
+  [{ token = "branch", fg = "#b4befe" }, "git_status"],
 ]
 
 [ui.sidebar.agents]
@@ -51,7 +51,7 @@ row_gap = 1
 
 # Show the Claude session summary (its terminal title) and not only the agent name.
 [ui.sidebar.agents.rows_by_agent]
-claude = [["state_icon", "machine", { token = "workspace", fg = "#fab387" }, "tab"], ["terminal_title_stripped"]]
+claude = [["state_icon", "machine", { token = "workspace", fg = "#89b4fa" }, "tab"], ["terminal_title_stripped"]]
 
 [ui.sound.agents]
 claude = "off"
@@ -62,6 +62,10 @@ new_cwd = "follow"
 [keys]
 # Same prefix as tmux. Ctrl+T stays the fzf file picker in zsh.
 prefix = "ctrl+a"
+
+# Ctrl+V goes to the pane: Claude Code pastes a clipboard screenshot with it.
+# herdr binds it by default to send images to a remote session; this setup has none.
+remote_image_paste = ""
 
 reload_config = "prefix+r"
 resize_mode = "prefix+shift+r"
