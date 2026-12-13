@@ -106,6 +106,12 @@ key = "prefix+g"
 type = "pane"
 command = 'cd "$HERDR_ACTIVE_PANE_CWD" && lazygit'
 
+# Review the branch of this pane's worktree in nvim CodeDiff (PR view)
+[[keys.command]]
+key = "prefix+shift+d"
+type = "pane"
+command = '"$HOME/.local/bin/review" "$HERDR_ACTIVE_PANE_CWD"'
+
 # IDE layout: agent left, nvim and shells right
 [[keys.command]]
 key = "prefix+i"
