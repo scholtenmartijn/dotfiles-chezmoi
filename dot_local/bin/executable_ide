@@ -5,8 +5,13 @@ set -eu
 
 if [ "${HERDR_ENV:-}" = "1" ]; then
   # --ratio is the share that the original pane keeps.
-  agent="${HERDR_ACTIVE_PANE_ID:-$(herdr pane neighbor --direction left --current | jq -r '.result.neighbor.pane_id')}"
-  editor=$(herdr pane split "$agent" --direction right --ratio 0.45 --focus | jq -r '.result.pane.pane_id')
+  # From a key binding, herdr gives the focused pane. From a shell, --current is the pane of the shell.
+  if [ -n "${HERDR_ACTIVE_PANE_ID:-}" ]; then
+    target=(--pane "$HERDR_ACTIVE_PANE_ID")
+  else
+    target=(--current)
+  fi
+  editor=$(herdr pane split "${target[@]}" --direction right --ratio 0.45 --focus | jq -r '.result.pane.pane_id')
   herdr pane split "$editor" --direction down --ratio 0.75 >/dev/null
   exit
 fi
