@@ -2,6 +2,9 @@
 # Reload: cmd+shift+, (macOS) or ctrl+shift+, (Linux).
 theme = Catppuccin Mocha
 
+# Fixed window title. Ghostty ignores the titles that herdr and other programs send.
+title = "MrContainer Mission Control"
+
 # Left Option acts as Alt for herdr, tmux, zsh and nvim. Right Option types symbols.
 macos-option-as-alt = left
 
@@ -11,3 +14,8 @@ shell-integration-features = ssh-env,ssh-terminfo
 bell-features = no-system
 copy-on-select = clipboard
 desktop-notifications = true
+
+# A little space between the window edge and herdr.
+window-padding-x = 8
+window-padding-y = 6
+window-padding-balance = true

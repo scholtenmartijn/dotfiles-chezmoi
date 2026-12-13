@@ -7,14 +7,36 @@ onboarding = false
 name = "catppuccin"
 
 [ui]
-pane_gaps = false
 hide_tab_bar_when_single_tab = true
 tab_bar_position = "bottom"
+tab_bar_right = [{ type = "zoom" }, { type = "datetime", format = "%H:%M" }]
 copy_on_select = false
-# Sidebar is collapsed at start; prefix+b toggles it.
-sidebar_start_collapsed = true
-sidebar_width = 24
 window_title = "{workspace}: {terminal_title}"
+# Sidebar is open at start; prefix+b toggles it.
+sidebar_start_collapsed = false
+sidebar_width = 30
+# A new space (prefix+shift+n) asks for a name. Rename with prefix+shift+w.
+prompt_new_workspace_name = true
+# Separation: gaps between panes, borders also around a single pane.
+pane_gaps = true
+pane_borders = "always"
+pane_outer_borders = true
+show_agent_labels_on_pane_borders = true
+# Symbols show working, waiting and done without color.
+status_indicators = "symbols"
+# Catppuccin Mocha lavender for borders and highlights.
+accent = "#b4befe"
+
+# Each space: name, then git branch and status.
+[ui.sidebar.spaces]
+row_gap = 1
+rows = [
+  ["state_icon", { token = "workspace", bold = true }],
+  ["branch", "git_status"],
+]
+
+[ui.sidebar.agents]
+row_gap = 1
 
 # Show the Claude session summary (its terminal title) and not only the agent name.
 [ui.sidebar.agents.rows_by_agent]
@@ -83,6 +105,12 @@ command = '''herdr pane list | jq -r --arg t "$HERDR_ACTIVE_TAB_ID" --arg p "$HE
 key = "prefix+g"
 type = "pane"
 command = 'cd "$HERDR_ACTIVE_PANE_CWD" && lazygit'
+
+# Review the branch of this pane's worktree in nvim CodeDiff (PR view)
+[[keys.command]]
+key = "prefix+shift+d"
+type = "pane"
+command = '"$HOME/.local/bin/review" "$HERDR_ACTIVE_PANE_CWD"'
 
 # IDE layout: agent left, nvim and shells right
 [[keys.command]]

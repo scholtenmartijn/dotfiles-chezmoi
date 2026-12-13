@@ -19,9 +19,11 @@ Prefix = `Ctrl+A` in herdr and tmux. Open this sheet: `prefix m`. Built-in key l
 | `Ctrl+Shift+Up/Down` | Move workspace in sidebar (herdr) |
 | `prefix u` | Go to workspace, tab or agent |
 | `prefix b` | Toggle sidebar with agent status (herdr) |
-| `prefix Shift+n` | New workspace (herdr) |
+| `prefix Shift+n` | New workspace, asks for a name (herdr) |
+| `prefix Shift+w` | Rename workspace (herdr) |
 | `prefix Shift+o` | Jump to the agent that sent the last notification (herdr) |
 | `prefix g` | lazygit |
+| `prefix Shift+d` | Review this worktree's branch vs main in nvim (herdr) |
 | `prefix i` | IDE layout: agent left, nvim top right, shell bottom right |
 | `prefix o` | Open the current directory in the file manager |
 | `prefix [` | Copy mode (`v` select, `y` copy) |
@@ -34,7 +36,9 @@ Press `Space` and wait: which-key shows the rest.
 
 | Key | Action |
 | --- | --- |
+| `Space dm` | Review this branch vs main, like a PR (codediff) |
 | `Space dv` | Open diff view of all changes (codediff) |
+| `:CodeDiff pr <n>` | Review GitHub PR number `n` |
 | `Space dh` / `Space dH` | History of this file / of the repo |
 | `]c` / `[c` | Next / previous hunk |
 | `Space gd` | Toggle inline diff overlay (mini.diff) |
@@ -67,6 +71,9 @@ Files that an agent changes reload by themselves.
 | `z <dir>` / `zi` | Jump to a frequent directory (zoxide) |
 | `fcd` | fzf: go to a project directory |
 | `wtj` | fzf: go to a worktree |
+| `wtd` | fzf: pick a worktree, review its branch vs main in nvim |
+| `wt step diff` | Print the branch diff (delta) in the current worktree |
+| `review [dir]` | Review the branch of `dir` in nvim |
 
 ## Ghostty
 

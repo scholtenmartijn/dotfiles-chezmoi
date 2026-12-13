@@ -11,7 +11,9 @@ _fcd_dirs() {
   print -r -- ~/.config
 }
 
-fcd() {
+# fzf-zsh-plugin defines `alias fcd=fzf-change-directory`. Remove it, else `fcd()` does not parse.
+unalias fcd 2>/dev/null
+function fcd {
   command -v fzf >/dev/null || { print -u2 "fcd: fzf is not installed"; return 1; }
   local d
   d=$(_fcd_dirs | fzf --layout=reverse --query="$*" \

@@ -29,6 +29,29 @@ check "repos of ~/projects and client folders" "acme/repo-a acme/repo-b ai-harne
 got=$(HOME=$tmp/home PATH=$tmp/bin:$PATH zsh -fc "WT_ROOTS=($p/personal); source $fragment; _wt_repos" | sed "s|$p/||")
 check "a preset WT_ROOTS wins" "personal/hobby" "$got"
 
+# wtj and wtd: a stub fzf picks the first line; a stub review records its argument.
+mkdir -p $p/acme/.worktrees/repo-a/feat
+cat > $tmp/bin/fzf <<'STUB'
+#!/bin/sh
+head -1
+STUB
+print "#!/bin/sh\necho \"\$1\" > $tmp/review.args" > $tmp/bin/review
+chmod +x $tmp/bin/fzf $tmp/bin/review
+# A stub git that lists one worktree for each repo.
+cat > $tmp/bin/git <<STUB
+#!/bin/sh
+case "\$*" in
+  *"worktree list --porcelain"*) echo "worktree $p/acme/.worktrees/repo-a/feat";;
+esac
+STUB
+chmod +x $tmp/bin/git
+
+got=$(HOME=$tmp/home PATH=$tmp/bin:$PATH zsh -fc "source $fragment; wtj; pwd")
+check "wtj goes to the picked worktree" "${p:A}/acme/.worktrees/repo-a/feat" "${got:A}"
+
+HOME=$tmp/home PATH=$tmp/bin:$PATH zsh -fc "source $fragment; wtd" >/dev/null 2>&1
+check "wtd passes the picked worktree to review" "$p/acme/.worktrees/repo-a/feat" "$(cat $tmp/review.args 2>/dev/null)"
+
 # wtprune calls harness cleanup with its arguments when harness is installed.
 mkdir -p $tmp/hbin
 print "#!/bin/sh\necho \"harness \$*\" > $tmp/harness-args" > $tmp/hbin/harness && chmod +x $tmp/hbin/harness

@@ -34,5 +34,8 @@ check "fcd goes to the picked repo" "${p:A}/acme/repo-a" "${got:A}"
 got=$(HOME=$tmp/home zsh -fc "FCD_ROOTS=($p/acme); source $fragment; _fcd_dirs" | head -1)
 check "a preset FCD_ROOTS wins" "$p/acme/repo-a" "$got"
 
+got=$(HOME=$tmp/home PATH=$tmp/bin:$PATH zsh -fc "alias fcd=fzf-change-directory; source $fragment; fcd repo-a; pwd" 2>&1)
+check "fcd works when fzf-zsh-plugin set an fcd alias" "${p:A}/acme/repo-a" "${got:A}"
+
 (( fail == 0 )) && print "all tests passed"
 exit $fail

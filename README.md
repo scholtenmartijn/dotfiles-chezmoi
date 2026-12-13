@@ -220,7 +220,7 @@ Open it with `prefix m` in herdr or tmux, or run `keys`.
 
 ### Karabiner-Elements (macOS Key Remapping)
 
-Provides Linux-style keyboard shortcuts on macOS:
+Provides Linux-style keyboard shortcuts on macOS. The rules match the left and the right Ctrl key (and the left and the right Cmd key for SIGINT).
 
 | Shortcut | Action |
 |----------|--------|
@@ -232,6 +232,8 @@ Provides Linux-style keyboard shortcuts on macOS:
 | `Ctrl+Z/A/S/F/T/W` | Undo / select all / save / find / new tab / close tab (not in terminals) |
 
 #### Kinesis Advantage 360 Pro (ZMK)
+
+Both Ctrl keys stay Ctrl: do not swap Ctrl and Cmd in System Settings → Keyboard → Modifier Keys. Karabiner ignores that setting for the devices that it modifies, and a swap would send Cmd+A in place of the herdr prefix `Ctrl+A`. The Win keys send Cmd.
 
 The Adv360 reports itself as a keyboard and a pointing device (ZMK mouse keys). Karabiner does not modify pointing devices by default, so `karabiner.json` has a `devices` entry (vendor `7504`, product `24926`) with `"ignore": false`. You can also turn it on in Karabiner-Elements → Devices → "Modify events".
 
