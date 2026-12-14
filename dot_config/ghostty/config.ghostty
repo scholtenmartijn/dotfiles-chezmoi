@@ -1,7 +1,7 @@
 # Ghostty: JetBrains Mono and Catppuccin Mocha, with subtle glass: the wallpaper shows softly through.
 # Reload: cmd+shift+, (macOS) or ctrl+shift+, (Linux).
 theme = Catppuccin Mocha
-background-opacity = 0.92
+background-opacity = 0.95
 background-blur = 20
 
 # No title bar: herdr shows the name in its top bar. The window keeps its rounded corners.
