@@ -5,12 +5,11 @@ background-opacity = 0.92
 background-blur = 20
 
 # No title bar: herdr shows the name in its top bar. The window keeps its rounded corners.
-# Drag the window with option+click on its edge. The fixed title shows in window lists only.
+# Drag the window with option+click on its edge. Window lists show the herdr window title.
 macos-titlebar-style = hidden
-title = "研ぎ澄ます togisumasu"
 
-# JetBrains Mono (the default font) at 14 for a wide screen.
-font-size = 14
+# JetBrains Mono (the default font) at 16 for a wide screen.
+font-size = 16
 
 # Left Option acts as Alt for herdr, tmux, zsh and nvim. Right Option types symbols.
 macos-option-as-alt = left
