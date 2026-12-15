@@ -81,7 +81,7 @@ Git identity (`.name`, `.email`, `.signingkey`) comes from `[data]` in `.chezmoi
 ├── dot_zshrc.d/                           # Modular zsh fragments (one file per tool)
 │   ├── opencode.zsh                       # opencode PATH + alias
 │   ├── harness.zsh                        # `todo <text>`: harness todo (inbox capture)
-│   ├── worktrunk.zsh                      # wt shell init + wta/wtj/wtm/wtd/wtprune helpers (roots: ~/projects + client folders)
+│   ├── worktrunk.zsh                      # wt shell init + wts/wtl/wta/wtj/wtm/wtd/wtprune helpers (roots: ~/projects + client folders)
 │   ├── zoxide.zsh                         # zoxide init (`z`, `zi`)
 │   ├── herdr.zsh                          # `togi`: the togisumasu herdr session
 │   ├── lazygit.zsh                        # LG_CONFIG_FILE: ~/.config/lazygit on macOS too

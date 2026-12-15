@@ -53,6 +53,9 @@ check "wtj goes to the picked worktree" "${p:A}/acme/.worktrees/repo-a/feat" "${
 HOME=$tmp/home PATH=$tmp/bin:$PATH zsh -fc "source $fragment; wtd" >/dev/null 2>&1
 check "wtd passes the picked worktree to review" "$p/acme/.worktrees/repo-a/feat" "$(cat $tmp/review.args 2>/dev/null)"
 
+got=$(HOME=$tmp/home PATH=$tmp/bin:$PATH zsh -fc "source $fragment; alias wts wtl" | tr '\n' ' ')
+check "wts and wtl are short for wt switch and wt list" "wts='wt switch' wtl='wt list' " "$got"
+
 # wtm switches to the default branch, then goes to the repo root.
 print "#!/bin/sh\necho \"\$*\" > $tmp/wtm-args" > $tmp/bin/wt
 got=$(HOME=$tmp/home PATH=$tmp/bin:$PATH zsh -fc "source $fragment; wtm; pwd")

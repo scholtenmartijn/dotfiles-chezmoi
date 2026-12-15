@@ -73,6 +73,8 @@ Files that an agent changes reload by themselves.
 | `z <dir>` / `zi` | Jump to a frequent directory (zoxide) |
 | `fcd` | fzf: go to a project directory |
 | `togi` | Start or attach to the togisumasu herdr session |
+| `wts [branch]` | `wt switch`: go to a worktree of this repo (`--create` makes one) |
+| `wtl` | `wt list`: list the worktrees of this repo |
 | `wtj` | fzf: go to a worktree |
 | `wtm` | Go to the root of the main checkout (`wt switch ^`) |
 | `wtd` | fzf: pick a worktree, review its branch vs main in nvim |

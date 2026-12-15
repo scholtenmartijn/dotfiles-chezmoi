@@ -2,6 +2,8 @@
 command -v wt >/dev/null || return
 eval "$(wt config shell init zsh)"
 
+alias wts='wt switch' wtl='wt list'
+
 # Repo parent folders to scan: ~/projects and each client folder (a folder with an AGENTS.md overlay).
 # Set WT_ROOTS before this file to override.
 (( ${+WT_ROOTS} )) || WT_ROOTS=(~/projects ~/projects/*/AGENTS.md(N:h))
