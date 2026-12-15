@@ -21,6 +21,9 @@ wtj() {
   cd "$p"
 }
 
+# Go to the root of the main checkout. ^ is the default branch; wt alone keeps the current subfolder.
+wtm() { wt switch '^' && cd "$(git rev-parse --show-toplevel)"; }
+
 # Pick a worktree with fzf, then review its branch in nvim CodeDiff (the PR "Files changed" view).
 # The preview shows the files that changed since the branch left the default branch.
 wtd() {

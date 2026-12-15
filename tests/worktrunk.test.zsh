@@ -42,6 +42,7 @@ cat > $tmp/bin/git <<STUB
 #!/bin/sh
 case "\$*" in
   *"worktree list --porcelain"*) echo "worktree $p/acme/.worktrees/repo-a/feat";;
+  "rev-parse --show-toplevel") echo "$p/acme/repo-a";;
 esac
 STUB
 chmod +x $tmp/bin/git
@@ -51,6 +52,12 @@ check "wtj goes to the picked worktree" "${p:A}/acme/.worktrees/repo-a/feat" "${
 
 HOME=$tmp/home PATH=$tmp/bin:$PATH zsh -fc "source $fragment; wtd" >/dev/null 2>&1
 check "wtd passes the picked worktree to review" "$p/acme/.worktrees/repo-a/feat" "$(cat $tmp/review.args 2>/dev/null)"
+
+# wtm switches to the default branch, then goes to the repo root.
+print "#!/bin/sh\necho \"\$*\" > $tmp/wtm-args" > $tmp/bin/wt
+got=$(HOME=$tmp/home PATH=$tmp/bin:$PATH zsh -fc "source $fragment; wtm; pwd")
+check "wtm switches to the default branch" "switch ^" "$(cat $tmp/wtm-args 2>/dev/null)"
+check "wtm goes to the repo root" "${p:A}/acme/repo-a" "${got:A}"
 
 # wtprune calls harness cleanup with its arguments when harness is installed.
 mkdir -p $tmp/hbin

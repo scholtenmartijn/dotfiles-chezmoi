@@ -74,6 +74,7 @@ Files that an agent changes reload by themselves.
 | `fcd` | fzf: go to a project directory |
 | `togi` | Start or attach to the togisumasu herdr session |
 | `wtj` | fzf: go to a worktree |
+| `wtm` | Go to the root of the main checkout (`wt switch ^`) |
 | `wtd` | fzf: pick a worktree, review its branch vs main in nvim |
 | `wt step diff` | Print the branch diff (delta) in the current worktree |
 | `review [dir]` | Review the branch of `dir` in nvim |
