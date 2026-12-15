@@ -31,6 +31,7 @@ require("which-key").setup({
 		{ "<leader>d", group = "diff" },
 		{ "<leader>g", group = "git" },
 		{ "<leader>i", group = "inbox" },
+		{ "<leader>u", group = "toggle" },
 		{ "<leader>y", group = "yank path" },
 		{ ";", group = "pickers" },
 	},
@@ -228,3 +229,6 @@ vim.diagnostic.config({
 		},
 	},
 })
+
+-- Hidden by default: Neovim is mostly a diff viewer. <leader>ud shows them.
+vim.diagnostic.enable(false)

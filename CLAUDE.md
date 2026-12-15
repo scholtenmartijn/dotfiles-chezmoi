@@ -102,7 +102,7 @@ Git identity (`.name`, `.email`, `.signingkey`) comes from `[data]` in `.chezmoi
     │   └── config/binds.lua               # Keybindings: mirrors dot_aerospace.toml with SUPER instead of Alt
     └── nvim/                              # Based on craftzdog/dotfiles. Viewer for agent diffs + markdown editor
         ├── init.lua                       # Loads martijn.config.* then martijn.plugins
-        ├── after/lsp/lua_ls.lua
+        ├── after/lsp/*.lua
         └── lua/martijn/
             ├── config/                    # options (leader = Space), keymaps, autocmds (auto reload), harness
             ├── plugins/init.lua           # Plugin list (vim.pack, Neovim >= 0.12)
