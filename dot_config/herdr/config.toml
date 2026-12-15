@@ -12,13 +12,13 @@ panel_bg = "reset"
 sidebar_bg = "reset"
 
 [ui]
-# Top bar: tabs on the left, the session name and the time on the right.
+# Top bar: tabs on the left, the session name, the date (NL: dd-mm-yyyy) and the time on the right.
 hide_tab_bar_when_single_tab = false
 tab_bar_position = "top"
 tab_bar_right = [
   { type = "zoom" },
   { type = "text", text = "研ぎ澄ます togisumasu" },
-  { type = "datetime", format = "%H:%M" },
+  { type = "datetime", format = "%a %d-%m-%Y %H:%M" },
 ]
 tab_bar_right_separator = "  ·  "
 copy_on_select = false
