@@ -17,12 +17,12 @@
     "autoAccept": "#8987d3",
     "bashBorder": "#f8579a",
     "ide": "#529ef9",
-    "diffAdded": "#203216",
-    "diffRemoved": "#342228",
-    "diffAddedDimmed": "#122217",
-    "diffRemovedDimmed": "#1c1a21",
-    "diffAddedWord": "#3d5213",
-    "diffRemovedWord": "#653237",
+    "diffAdded": "#0a3a12",
+    "diffRemoved": "#4d0f18",
+    "diffAddedDimmed": "#072616",
+    "diffRemovedDimmed": "#281119",
+    "diffAddedWord": "#1b5e20",
+    "diffRemovedWord": "#86202c",
     "userMessageBackground": "#002831",
     "selectionBg": "#1f4367"
   }

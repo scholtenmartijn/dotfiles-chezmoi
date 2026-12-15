@@ -2,10 +2,24 @@ local icons = Martijn.icons
 local lualine_utils = require("martijn.utils.lualine")
 local lazygit_utils = require("martijn.utils.lazygit")
 
+local diff = { add = "#0a3a12", add_word = "#1b5e20", delete = "#4d0f18", delete_word = "#86202c" }
+
 -- Vivid is the nvim counterpart of the Ghostty theme "Solarized Dark - Vivid". Shades differ a little.
 require("solarized-osaka").setup({
 	style = "vivid",
 	transparent = true,
+	-- Clear green and red for diffs, the same as in the Claude Code theme. The default is dark teal and red.
+	on_highlights = function(hl)
+		hl.DiffAdd = { bg = diff.add }
+		hl.DiffDelete = { bg = diff.delete }
+		hl.DiffChange = { bg = "#0c2a3f" }
+		hl.DiffText = { bg = "#1f4367", bold = true }
+		hl.MiniDiffOverAdd = { bg = diff.add }
+		hl.MiniDiffOverDelete = { bg = diff.delete }
+		hl.MiniDiffOverContext = { bg = diff.delete }
+		hl.MiniDiffOverChange = { bg = diff.delete_word, bold = true }
+		hl.MiniDiffOverChangeBuf = { bg = diff.add_word, bold = true }
+	end,
 })
 vim.cmd.colorscheme("solarized-osaka")
 
@@ -174,6 +188,7 @@ require("incline").setup({
 })
 
 require("codediff").setup({
+	highlights = { char_insert = diff.add_word, char_delete = diff.delete_word },
 	explorer = {
 		width = 50,
 		auto_open_on_cursor = true,
