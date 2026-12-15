@@ -94,7 +94,7 @@ Git identity (`.name`, `.email`, `.signingkey`) comes from `[data]` in `.chezmoi
     ├── ghostty/                           # Terminal: config.ghostty, themes/ (palette source for all tools)
     ├── herdr/config.toml                  # Local agent workspace manager, prefix Ctrl+A
     ├── tmux/tmux.conf                     # tmux for SSH: same keys and theme as herdr
-    ├── keys/keys.md                       # Key cheatsheet for all tools (prefix m). Update it with each key change.
+    ├── keys/                              # Key cheatsheet (prefix m) and its glow style. Update it with each key change; tests/keys.test.zsh checks it.
     ├── lazygit/config.yml                 # lazygit with delta pager
     ├── worktrunk/config.toml              # wt worktree path (not .tmpl: {{ }} is wt syntax)
     ├── hypr/                              # Hyprland (Linux only, native Lua config; CachyOS + Noctalia)

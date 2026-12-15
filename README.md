@@ -187,7 +187,7 @@ Then **log out and log back in** (or reboot) for the change to take effect.
 - **Ghostty** - Terminal, JetBrains Mono with Solarized Dark - Vivid
 - **herdr** - Local workspace manager for agents (panes, tabs, workspaces, agent status sidebar), prefix `Ctrl+A`
 - **tmux** - For SSH and remote hosts, same keys and theme as herdr
-- **Key cheatsheet** - `prefix m` in herdr and tmux opens `~/.config/keys/keys.md`
+- **Key cheatsheet** - all shortcuts on one page: `keys` in a shell, `prefix m` in herdr and tmux, `Space ?` in nvim
 - **lazygit + delta** - Side-by-side diffs, Solarized dark colors
 - **zoxide** (`z`, `zi`) and **`fcd`** (fzf over the repos in `~/projects`)
 - **Oh-My-Zsh** with Powerlevel10k theme
