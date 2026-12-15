@@ -89,8 +89,9 @@ Git identity (`.name`, `.email`, `.signingkey`) comes from `[data]` in `.chezmoi
 ├── tests/                                 # zsh tests for the fragments (ignored by chezmoi)
 ├── dot_p10k.zsh                           # Powerlevel10k prompt config
 ├── dot_gitconfig.tmpl                     # Git config (templated for credential helper)
+├── dot_claude/themes/                     # Claude Code theme (select with /theme; settings.json is not managed)
 └── dot_config/
-    ├── ghostty/config.ghostty             # Terminal: default look + Catppuccin Mocha
+    ├── ghostty/                           # Terminal: config.ghostty, themes/ (palette source for all tools)
     ├── herdr/config.toml                  # Local agent workspace manager, prefix Ctrl+A
     ├── tmux/tmux.conf                     # tmux for SSH: same keys and theme as herdr
     ├── keys/keys.md                       # Key cheatsheet for all tools (prefix m). Update it with each key change.
