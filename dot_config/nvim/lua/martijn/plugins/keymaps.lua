@@ -259,3 +259,7 @@ map({
 	{ "<leader>dh", "<cmd>CodeDiff history %<cr>", desc = "File history (current file)" },
 	{ "<leader>dH", "<cmd>CodeDiff history<cr>", desc = "File history (repo)" },
 })
+
+-- Toggles
+Snacks.toggle.diagnostics():map("<leader>ud")
+Snacks.toggle.option("spell", { name = "Spell check" }):map("<leader>us")

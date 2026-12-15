@@ -83,6 +83,7 @@ Press `Space` and wait: which-key shows the next keys.
 | `\\` | Open buffers |
 | `sf` | File explorer: `h` up, `q` close |
 | `;e` / `Ctrl+J` | List diagnostics / go to the next one |
+| `Space ud` | Show or hide diagnostics in the code (hidden at start) |
 | `;n` | Notifications |
 
 ## nvim: code
@@ -98,6 +99,7 @@ Press `Space` and wait: which-key shows the next keys.
 | `Space cR` | Rename file |
 | `Space cl` | LSP info |
 | `Space f` | Format |
+| `Space us` | Spell check on or off (off at start) |
 
 ## nvim: edit, copy and windows
 
