@@ -1,0 +1,29 @@
+{
+  "name": "Solarized Dark - Vivid",
+  "base": "dark-ansi",
+  "overrides": {
+    "claude": "#529ef9",
+    "suggestion": "#529ef9",
+    "permission": "#8987d3",
+    "remember": "#8987d3",
+    "inactive": "#6e8b95",
+    "subtle": "#6e8b95",
+    "success": "#94b109",
+    "error": "#f86265",
+    "warning": "#d49a0a",
+    "merged": "#8987d3",
+    "promptBorder": "#6e8b95",
+    "planMode": "#32b9aa",
+    "autoAccept": "#8987d3",
+    "bashBorder": "#f8579a",
+    "ide": "#529ef9",
+    "diffAdded": "#203216",
+    "diffRemoved": "#342228",
+    "diffAddedDimmed": "#122217",
+    "diffRemovedDimmed": "#1c1a21",
+    "diffAddedWord": "#3d5213",
+    "diffRemovedWord": "#653237",
+    "userMessageBackground": "#002831",
+    "selectionBg": "#1f4367"
+  }
+}

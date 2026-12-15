@@ -8,24 +8,24 @@ local TRUNCATE_TO = 17
 
 ---Setup highlight groups for the tabline
 function M.setup()
-	local ok, palettes = pcall(require, "catppuccin.palettes")
+	local ok, colors_mod = pcall(require, "solarized-osaka.colors")
 	if not ok then
-		vim.notify("tabline: catppuccin palettes not found", vim.log.levels.WARN)
+		vim.notify("tabline: solarized-osaka.colors not found", vim.log.levels.WARN)
 		return
 	end
-	local colors = palettes.get_palette("mocha")
+	local colors = colors_mod.setup()
 
 	-- Active tab: blue background, dark text
 	vim.api.nvim_set_hl(0, "TabLineActive", {
-		fg = colors.crust,
+		fg = colors.base04,
 		bg = colors.blue,
 		bold = true,
 	})
 
-	-- Inactive tab: surface0 background, subtext text
+	-- Inactive tab: base02 background, base0 text
 	vim.api.nvim_set_hl(0, "TabLineInactive", {
-		fg = colors.subtext0,
-		bg = colors.surface0,
+		fg = colors.base0,
+		bg = colors.base02,
 	})
 
 	-- Separator for active tab (blue foreground, transparent background)
@@ -34,9 +34,9 @@ function M.setup()
 		bg = "NONE",
 	})
 
-	-- Separator for inactive tab (surface0 foreground, transparent background)
+	-- Separator for inactive tab (base02 foreground, transparent background)
 	vim.api.nvim_set_hl(0, "TabLineSepInactive", {
-		fg = colors.surface0,
+		fg = colors.base02,
 		bg = "NONE",
 	})
 

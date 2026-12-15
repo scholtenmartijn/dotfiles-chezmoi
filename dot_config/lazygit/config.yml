@@ -1,29 +1,29 @@
-# lazygit: delta for diffs, Catppuccin Mocha colors. Based on craftzdog/dotfiles.
+# lazygit: delta for diffs, Solarized Dark - Vivid colors. Based on craftzdog/dotfiles.
 gui:
   mouseEvents: true
   scrollHeight: 30
   nerdFontsVersion: "3"
   theme:
     activeBorderColor:
-      - "#89b4fa"
+      - "#529ef9"
       - bold
     inactiveBorderColor:
-      - "#a6adc8"
+      - "#6e8b95"
     optionsTextColor:
-      - "#89b4fa"
+      - "#529ef9"
     selectedLineBgColor:
-      - "#313244"
+      - "#002831"
     cherryPickedCommitBgColor:
-      - "#45475a"
+      - "#002831"
     cherryPickedCommitFgColor:
-      - "#89b4fa"
+      - "#529ef9"
     unstagedChangesColor:
-      - "#f38ba8"
+      - "#f86265"
     defaultFgColor:
-      - "#cdd6f4"
+      - "#91a8aa"
     searchingActiveBorderColor:
-      - "#f9e2af"
+      - "#d49a0a"
 git:
   autoFetch: false
   diffRenderers:
-    - command: delta --dark --syntax-theme="Catppuccin Mocha" --paging=never
+    - command: delta --dark --syntax-theme="Solarized (dark)" --paging=never

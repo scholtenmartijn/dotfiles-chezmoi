@@ -20,7 +20,7 @@ diffs, and correct the course. These dotfiles sharpen my tools for that work:
   show a branch like the "Files changed" view of a pull request, on my machine.
 - **The same keys everywhere.** herdr locally and tmux over SSH use the same prefix (`Ctrl+A`) and keys. One
   cheatsheet (`Ctrl+A m`) shows all of them.
-- **Calm and readable.** One theme (Catppuccin Mocha), clear borders between panes, and no noise.
+- **Calm and readable.** One theme (Solarized Dark - Vivid), clear borders between panes, and no noise.
 
 Each change is small and goes in through a pull request. When something feels dull in daily work, I sharpen
 it here. The start is inspired by [craftzdog/dotfiles](https://github.com/craftzdog/dotfiles).
@@ -184,15 +184,22 @@ Then **log out and log back in** (or reboot) for the change to take effect.
 ## What's Included
 
 ### Terminal
-- **Ghostty** - Terminal, default look (JetBrains Mono) with Catppuccin Mocha
+- **Ghostty** - Terminal, JetBrains Mono with Solarized Dark - Vivid
 - **herdr** - Local workspace manager for agents (panes, tabs, workspaces, agent status sidebar), prefix `Ctrl+A`
 - **tmux** - For SSH and remote hosts, same keys and theme as herdr
 - **Key cheatsheet** - `prefix m` in herdr and tmux opens `~/.config/keys/keys.md`
-- **lazygit + delta** - Side-by-side diffs, Catppuccin Mocha
+- **lazygit + delta** - Side-by-side diffs, Solarized dark colors
 - **zoxide** (`z`, `zi`) and **`fcd`** (fzf over the repos in `~/projects`)
 - **Oh-My-Zsh** with Powerlevel10k theme
 - Plugins: git, kubectl, kubectx, docker, terraform, aws, azure, zsh-autosuggestions, zsh-syntax-highlighting
 - Useful aliases for kubectl, terraform, docker, git, and more
+
+### Theme
+**Solarized Dark - Vivid** in every tool, by [craftzdog](https://github.com/craftzdog) (Takuya Matsuyama). The source
+of the palette is `dot_config/ghostty/themes/Solarized Dark - Vivid`.
+- herdr and the Powerlevel10k prompt use the ANSI colors of the terminal, so they follow Ghostty.
+- tmux, lazygit, Hyprland and Claude Code have the palette values in their own config.
+- Claude Code: run `/theme` and select "Solarized Dark - Vivid". chezmoi does not manage `~/.claude/settings.json`.
 
 ### Development Tools
 - **Neovim** - Primary editor with full IDE features
@@ -214,7 +221,7 @@ Then **log out and log back in** (or reboot) for the change to take effect.
 Based on [craftzdog/dotfiles](https://github.com/craftzdog/dotfiles). Neovim here is a viewer for agent diffs and an
 editor for markdown, not a full IDE.
 - **Plugin Manager**: built-in `vim.pack` (Neovim 0.12 or later)
-- **Theme**: Catppuccin Mocha
+- **Theme**: [solarized-osaka.nvim](https://github.com/craftzdog/solarized-osaka.nvim), `vivid` style
 - **Diff review**: codediff.nvim, mini.diff overlay, gitsigns, snacks hunk picker
 - **Auto reload**: files that an agent changes reload by themselves
 - **Markdown**: render-markdown.nvim, wrap and spell check
@@ -335,8 +342,9 @@ Edit `~/.gitconfig` to set your email and GPG signing key.
 ├── dot_p10k.zsh                 # Powerlevel10k config
 ├── dot_gitconfig.tmpl           # Git configuration
 ├── dot_aerospace.toml           # AeroSpace tiling WM config
+├── dot_claude/themes/           # Claude Code theme
 └── dot_config/
-    ├── ghostty/config.ghostty       # Terminal (Catppuccin Mocha)
+    ├── ghostty/                     # Terminal config and the Solarized Dark - Vivid theme
     ├── herdr/config.toml            # Agent workspace manager (prefix Ctrl+A)
     ├── tmux/tmux.conf               # tmux for SSH, same keys as herdr
     ├── keys/keys.md                 # Key cheatsheet (prefix m)

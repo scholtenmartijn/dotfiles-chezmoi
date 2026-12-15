@@ -4,12 +4,20 @@
 onboarding = false
 
 [theme]
-name = "catppuccin"
+# Follows the ANSI palette of the terminal: Solarized Dark - Vivid in Ghostty.
+name = "terminal"
 
 # Transparent panels, so the Ghostty glass also shows behind herdr.
 [theme.custom]
 panel_bg = "reset"
 sidebar_bg = "reset"
+# The terminal theme uses a light grey row, cream borders and grey tab text. These ANSI colors
+# are easier to read.
+surface_dim = "black"
+active_row_bg = "black"
+selection_bg = "black"
+overlay0 = "darkgray"
+overlay1 = "lightblue"
 
 [ui]
 # Top bar: tabs on the left, the session name, the date (NL: dd-mm-yyyy) and the time on the right.
@@ -35,15 +43,15 @@ pane_outer_borders = true
 show_agent_labels_on_pane_borders = true
 # Symbols show working, waiting and done without color.
 status_indicators = "symbols"
-# Catppuccin Mocha lavender for borders and highlights.
-accent = "#b4befe"
+# Solarized blue for borders and highlights.
+accent = "#529ef9"
 
 # Each space: name, then git branch and status.
 [ui.sidebar.spaces]
 row_gap = 1
 rows = [
-  ["state_icon", { token = "workspace", fg = "#89b4fa", bold = true }],
-  [{ token = "branch", fg = "#b4befe" }, "git_status"],
+  ["state_icon", { token = "workspace", fg = "#529ef9", bold = true }],
+  [{ token = "branch", fg = "#8987d3" }, "git_status"],
 ]
 
 [ui.sidebar.agents]
@@ -51,7 +59,7 @@ row_gap = 1
 
 # Show the Claude session summary (its terminal title) and not only the agent name.
 [ui.sidebar.agents.rows_by_agent]
-claude = [["state_icon", "machine", { token = "workspace", fg = "#89b4fa" }, "tab"], ["terminal_title_stripped"]]
+claude = [["state_icon", "machine", { token = "workspace", fg = "#529ef9" }, "tab"], ["terminal_title_stripped"]]
 
 [ui.sound.agents]
 claude = "off"
