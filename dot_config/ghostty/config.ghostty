@@ -9,8 +9,8 @@ background-blur = 20
 macos-titlebar-style = hidden
 
 # JetBrains Mono (the default font). The wide screen runs at 1x (about 109 ppi), so text needs
-# larger letters, slightly thicker strokes (macOS only) and clean edges.
-font-size = 15
+# slightly thicker strokes (macOS only) and clean edges.
+font-size = 14
 font-thicken = true
 font-thicken-strength = 100
 alpha-blending = linear-corrected
