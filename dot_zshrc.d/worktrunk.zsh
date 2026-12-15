@@ -2,6 +2,8 @@
 command -v wt >/dev/null || return
 eval "$(wt config shell init zsh)"
 
+alias wts='wt switch' wtl='wt list'
+
 # Repo parent folders to scan: ~/projects and each client folder (a folder with an AGENTS.md overlay).
 # Set WT_ROOTS before this file to override.
 (( ${+WT_ROOTS} )) || WT_ROOTS=(~/projects ~/projects/*/AGENTS.md(N:h))
@@ -20,6 +22,9 @@ wtj() {
   p=$(_wt_list | fzf --preview 'git -C {} status -sb; echo; git -C {} log --oneline -5; echo; git -C {} diff --stat') || return
   cd "$p"
 }
+
+# Go to the root of the main checkout. ^ is the default branch; wt alone keeps the current subfolder.
+wtm() { wt switch '^' && cd "$(git rev-parse --show-toplevel)"; }
 
 # Pick a worktree with fzf, then review its branch in nvim CodeDiff (the PR "Files changed" view).
 # The preview shows the files that changed since the branch left the default branch.
