@@ -8,7 +8,7 @@ hl.config({
     },
     misc = {
         col = {
-            splash = CACHYLGREEN,
+            splash = SOL_CYAN,
         },
         middle_click_paste = false,
         enable_swallow = true,

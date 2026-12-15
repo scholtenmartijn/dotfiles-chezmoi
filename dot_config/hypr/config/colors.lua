@@ -1,11 +1,6 @@
--- Cachy colors
+-- Solarized Dark - Vivid (the same palette as dot_config/ghostty/themes)
 
-CACHYLGREEN = "rgba(82dcccff)"
-CACHYMGREEN = "rgba(00aa84ff)"
-CACHYDGREEN = "rgba(007d6fff)"
-CACHYLBLUE  = "rgba(01ccffff)"
-CACHYMBLUE  = "rgba(182545ff)"
-CACHYDBLUE  = "rgba(111826ff)"
-CACHYWHITE  = "rgba(ffffffff)"
-CACHYGREY   = "rgba(ddddddff)"
-CACHYGRAY   = "rgba(798bb2ff)"
+SOL_SURFACE = "rgba(002831ff)"
+SOL_GREY    = "rgba(6e8b95ff)"
+SOL_BLUE    = "rgba(529ef9ff)"
+SOL_CYAN    = "rgba(32b9aaff)"

@@ -9,25 +9,25 @@ hl.config({
         resize_on_border = true,
         col = {
             active_border = {
-                colors = { CACHYLGREEN, CACHYDGREEN },
+                colors = { SOL_BLUE, SOL_CYAN },
                 angle = 45,
             },
-            inactive_border = CACHYGRAY,
+            inactive_border = SOL_GREY,
         },
     },
     group = {
         col = {
-            border_active = CACHYLBLUE,
-            border_inactive = CACHYGRAY,
-            border_locked_active = CACHYDBLUE,
-            border_locked_inactive = CACHYGRAY,
+            border_active = SOL_BLUE,
+            border_inactive = SOL_GREY,
+            border_locked_active = SOL_SURFACE,
+            border_locked_inactive = SOL_GREY,
         },
         groupbar = {
             col = {
-                active = CACHYLGREEN,
-                inactive = CACHYGRAY,
-                locked_active = CACHYDBLUE,
-                locked_inactive = CACHYGRAY,
+                active = SOL_CYAN,
+                inactive = SOL_GREY,
+                locked_active = SOL_SURFACE,
+                locked_inactive = SOL_GREY,
             },
         },
     },
