@@ -2,18 +2,12 @@ local icons = Martijn.icons
 local lualine_utils = require("martijn.utils.lualine")
 local lazygit_utils = require("martijn.utils.lazygit")
 
-require("catppuccin").setup({
-	flavour = "mocha",
-	transparent_background = true,
-	integrations = {
-		gitsigns = true,
-		mini = { enabled = true },
-		render_markdown = true,
-		snacks = { enabled = true },
-		which_key = true,
-	},
+-- Vivid is the nvim counterpart of the Ghostty theme "Solarized Dark - Vivid". Shades differ a little.
+require("solarized-osaka").setup({
+	style = "vivid",
+	transparent = true,
 })
-vim.cmd.colorscheme("catppuccin")
+vim.cmd.colorscheme("solarized-osaka")
 
 -- Show pending keys after <leader>, g, [, ], s and ;.
 require("which-key").setup({
@@ -156,8 +150,9 @@ require("lualine").setup({
 	},
 })
 
--- Blue badge for a modified buffer in incline (Catppuccin Mocha blue on crust).
-vim.api.nvim_set_hl(0, "InclineModified", { fg = "#11111b", bg = "#89b4fa", bold = true })
+-- Blue badge for a modified buffer in incline.
+local colors = require("solarized-osaka.colors").setup()
+vim.api.nvim_set_hl(0, "InclineModified", { fg = colors.base04, bg = colors.blue, bold = true })
 
 require("incline").setup({
 	window = {
