@@ -1,0 +1,10 @@
+{
+  "document": { "block_prefix": "\n", "block_suffix": "\n", "margin": 2 },
+  "paragraph": { "color": "12" },
+  "heading": { "block_suffix": "\n", "color": "4", "bold": true },
+  "h1": { "color": "13", "bold": true },
+  "h2": { "color": "4", "bold": true },
+  "text": {},
+  "code": { "color": "6" },
+  "table": { "center_separator": "─", "column_separator": " ", "row_separator": "─" }
+}

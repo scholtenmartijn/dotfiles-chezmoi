@@ -123,6 +123,13 @@ map({
 	{ ";c", Snacks.picker.lsp_incoming_calls, desc = "LSP incoming calls" },
 	{ ";n", Snacks.picker.notifications, desc = "Notifications" },
 	{
+		"<leader>?",
+		function()
+			Snacks.terminal.open(vim.fn.expand("~/.local/bin/keys"), { win = { position = "float", border = "rounded" } })
+		end,
+		desc = "All keybindings (cheatsheet)",
+	},
+	{
 		";g",
 		function()
 			require("martijn.utils.lazygit").open()
