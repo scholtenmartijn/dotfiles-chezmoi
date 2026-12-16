@@ -3,6 +3,7 @@
 # as solarized-osaka.nvim's `vivid` style, so Ghostty matches Neovim.
 # Surfaces (palette 0, background, cursor-text, selection-background) are left
 # alone: brightening a surface lowers contrast instead of adding it.
+# Text and greys (8, 10, 11, 12, 14, foreground) are the exact nvim colors, so text is equally bright.
 
 palette = 0=#002831
 palette = 1=#f86265
@@ -12,18 +13,18 @@ palette = 4=#529ef9
 palette = 5=#f8579a
 palette = 6=#32b9aa
 palette = 7=#f0ebdc
-palette = 8=#6e8b95
+palette = 8=#7b99a2
 palette = 9=#fb5c41
-palette = 10=#6e8b95
-palette = 11=#7895a0
-palette = 12=#91a8aa
+palette = 10=#7b99a2
+palette = 11=#85a1ac
+palette = 12=#b6c5c6
 palette = 13=#8987d3
-palette = 14=#9fb2b2
+palette = 14=#c2cdcd
 palette = 15=#fdf7e7
 # background = #001e27
 background = #031219
-foreground = #91a8aa
-cursor-color = #91a8aa
+foreground = #b6c5c6
+cursor-color = #b6c5c6
 cursor-text = #002831
 selection-background = #002831
-selection-foreground = #9fb2b2
+selection-foreground = #c2cdcd

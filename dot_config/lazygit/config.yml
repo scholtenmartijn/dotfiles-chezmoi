@@ -8,7 +8,7 @@ gui:
       - "#529ef9"
       - bold
     inactiveBorderColor:
-      - "#6e8b95"
+      - "#7b99a2"
     optionsTextColor:
       - "#529ef9"
     selectedLineBgColor:
@@ -20,7 +20,7 @@ gui:
     unstagedChangesColor:
       - "#f86265"
     defaultFgColor:
-      - "#91a8aa"
+      - "#b6c5c6"
     searchingActiveBorderColor:
       - "#d49a0a"
 git:
