@@ -20,7 +20,8 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
     inner.vertical   = 8
     outer.left       = 8
     outer.bottom     = 8
-    outer.top        = 8
+    # No top gap on the MacBook screen: the notch strip above is already empty.
+    outer.top        = [{ monitor."built-in" = 0 }, 8]
     outer.right      = 8
 
 # Pin workspaces 1-5 to main monitor, 6-10 to secondary
