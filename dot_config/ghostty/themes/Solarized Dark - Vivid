@@ -21,6 +21,14 @@ palette = 12=#b6c5c6
 palette = 13=#8987d3
 palette = 14=#c2cdcd
 palette = 15=#fdf7e7
+# Diff and selection backgrounds, used by number in Claude Code and delta.
+palette = 22=#0a3a12
+palette = 23=#072616
+palette = 24=#1f4367
+palette = 28=#1b5e20
+palette = 52=#4d0f18
+palette = 53=#281119
+palette = 88=#86202c
 # background = #001e27
 background = #031219
 foreground = #b6c5c6

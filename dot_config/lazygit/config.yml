@@ -1,29 +1,29 @@
-# lazygit: delta for diffs, Solarized Dark - Vivid colors. Based on craftzdog/dotfiles.
+# lazygit: delta for diffs, terminal colors (dark and light). Based on craftzdog/dotfiles.
 gui:
   mouseEvents: true
   scrollHeight: 30
   nerdFontsVersion: "3"
   theme:
     activeBorderColor:
-      - "#529ef9"
+      - blue
       - bold
     inactiveBorderColor:
-      - "#7b99a2"
+      - "#657b83"
     optionsTextColor:
-      - "#529ef9"
+      - blue
     selectedLineBgColor:
-      - "#002831"
+      - black
     cherryPickedCommitBgColor:
-      - "#002831"
+      - black
     cherryPickedCommitFgColor:
-      - "#529ef9"
+      - blue
     unstagedChangesColor:
-      - "#f86265"
+      - red
     defaultFgColor:
-      - "#b6c5c6"
+      - default
     searchingActiveBorderColor:
-      - "#d49a0a"
+      - yellow
 git:
   autoFetch: false
   diffRenderers:
-    - command: delta --dark --syntax-theme="Solarized (dark)" --paging=never
+    - command: delta --paging=never

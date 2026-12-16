@@ -4,7 +4,7 @@
 onboarding = false
 
 [theme]
-# Follows the ANSI palette of the terminal: Solarized Dark - Vivid in Ghostty.
+# Follows the ANSI palette of the terminal: Solarized Vivid, dark or light, in Ghostty.
 name = "terminal"
 
 # Transparent panels, so the Ghostty glass also shows behind herdr.
@@ -18,6 +18,8 @@ active_row_bg = "black"
 selection_bg = "black"
 overlay0 = "darkgray"
 overlay1 = "lightblue"
+# Git branch in the sidebar.
+mauve = "lightmagenta"
 
 [ui]
 # Top bar: tabs on the left, the session name, the date (NL: dd-mm-yyyy) and the time on the right.
@@ -44,14 +46,15 @@ show_agent_labels_on_pane_borders = true
 # Symbols show working, waiting and done without color.
 status_indicators = "symbols"
 # Solarized blue for borders and highlights.
-accent = "#529ef9"
+accent = "blue"
 
 # Each space: name, then git branch and status.
 [ui.sidebar.spaces]
 row_gap = 1
+# Rows accept only hex colors. This blue is readable on the dark and on the light background.
 rows = [
-  ["state_icon", { token = "workspace", fg = "#529ef9", bold = true }],
-  [{ token = "branch", fg = "#8987d3" }, "git_status"],
+  ["state_icon", { token = "workspace", fg = "#268bd2", bold = true }],
+  ["branch", "git_status"],
 ]
 
 [ui.sidebar.agents]
@@ -59,7 +62,7 @@ row_gap = 1
 
 # Show the Claude session summary (its terminal title) and not only the agent name.
 [ui.sidebar.agents.rows_by_agent]
-claude = [["state_icon", "machine", { token = "workspace", fg = "#529ef9" }, "tab"], ["terminal_title_stripped"]]
+claude = [["state_icon", "machine", { token = "workspace", fg = "#268bd2" }, "tab"], ["terminal_title_stripped"]]
 
 [ui.sound.agents]
 claude = "off"
@@ -122,6 +125,12 @@ command = 'if command -v open >/dev/null; then open "$HERDR_ACTIVE_PANE_CWD"; el
 key = "prefix+e"
 type = "shell"
 command = '''herdr pane list | jq -r --arg t "$HERDR_ACTIVE_TAB_ID" --arg p "$HERDR_ACTIVE_PANE_ID" '.result.panes[] | select(.tab_id == $t and .pane_id != $p) | .pane_id' | xargs -n1 herdr pane close'''
+
+# Switch between dark and light (macOS appearance)
+[[keys.command]]
+key = "prefix+t"
+type = "shell"
+command = '"$HOME/.local/bin/theme"'
 
 # lazygit in a temporary zoomed pane
 [[keys.command]]

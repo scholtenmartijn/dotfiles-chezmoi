@@ -1,6 +1,11 @@
-# Ghostty: JetBrains Mono and Solarized Dark - Vivid (themes/, from craftzdog/dotfiles), with subtle glass: the wallpaper shows softly through.
+# Ghostty: JetBrains Mono and Solarized Vivid (themes/, the dark one is from craftzdog/dotfiles), with subtle glass: the wallpaper shows softly through.
 # Reload: cmd+shift+, (macOS) or ctrl+shift+, (Linux).
-theme = "Solarized Dark - Vivid"
+{{ if eq .chezmoi.os "darwin" -}}
+# Follows the macOS appearance. Switch with `theme` or prefix+t.
+theme = light:Solarized Light - Vivid,dark:Solarized Dark - Vivid
+{{- else -}}
+theme = Solarized Dark - Vivid
+{{- end }}
 background-opacity = 0.95
 background-blur = 20
 

@@ -1,0 +1,34 @@
+# Light counterpart of "Solarized Dark - Vivid". The accents are the Solarized hues, made darker until
+# their contrast is at least 4.5 on the background and on the surface (palette 0).
+# The roles stay the same: 0 is the surface, 7 and 15 are strong text, 8 and 10 to 14 are greys and violet.
+
+palette = 0=#eee8d5
+palette = 1=#c72421
+palette = 2=#5e6c00
+palette = 3=#826200
+palette = 4=#1d6ba2
+palette = 5=#bd2971
+palette = 6=#1e726c
+palette = 7=#073642
+palette = 8=#576a71
+palette = 9=#b34213
+palette = 10=#576a71
+palette = 11=#506167
+palette = 12=#2c4148
+palette = 13=#585dbc
+palette = 14=#1f363e
+palette = 15=#002b36
+# Diff and selection backgrounds, used by number in Claude Code and delta.
+palette = 22=#d3efcf
+palette = 23=#e8f3da
+palette = 24=#c5dcee
+palette = 28=#a8dda4
+palette = 52=#fcdcd9
+palette = 53=#fce9dd
+palette = 88=#f5b3af
+background = #fdf6e3
+foreground = #2c4148
+cursor-color = #2c4148
+cursor-text = #fdf6e3
+selection-background = #ddd6c1
+selection-foreground = #1f363e

@@ -53,6 +53,7 @@ Prefix = `Ctrl+A`. Start or attach to the session: `togi`.
 | `prefix i` | IDE layout: agent left, nvim and shell right |
 | `prefix o` | Open this directory in the file manager |
 | `prefix d` | Detach. Come back with `togi` |
+| `prefix t` | Switch between dark and light (herdr, macOS) |
 | `prefix r` | Reload config |
 | `prefix ?` | Built-in key list |
 
@@ -121,6 +122,7 @@ Files that an agent changes reload by themselves.
 | Key | Action |
 | --- | --- |
 | `togi` | Start or attach to the herdr session |
+| `theme [dark/light]` | Switch between dark and light. No argument: toggle (macOS) |
 | `fcd` | Pick a project directory and go to it |
 | `z <dir>` / `zi` | Go to a frequent directory / pick one |
 | `Ctrl+T` / `Ctrl+R` | Insert a file path / search the history |

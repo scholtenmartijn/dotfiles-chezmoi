@@ -1,0 +1,17 @@
+#!/bin/sh
+# Switch between dark and light: `theme` toggles, `theme dark` and `theme light` set it.
+# It changes the macOS appearance. Ghostty follows, and all tools in it follow Ghostty.
+case "${1:-toggle}" in
+toggle) mode='not dark mode' ;;
+dark) mode=true ;;
+light) mode=false ;;
+*)
+  echo "usage: theme [dark|light]" >&2
+  exit 2
+  ;;
+esac
+if [ "$(uname)" != Darwin ]; then
+  echo "theme: works on macOS only" >&2
+  exit 1
+fi
+exec osascript -e "tell application \"System Events\" to tell appearance preferences to set dark mode to $mode" >/dev/null

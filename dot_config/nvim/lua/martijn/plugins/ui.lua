@@ -2,23 +2,80 @@ local icons = Martijn.icons
 local lualine_utils = require("martijn.utils.lualine")
 local lazygit_utils = require("martijn.utils.lazygit")
 
-local diff = { add = "#0a3a12", add_word = "#1b5e20", delete = "#4d0f18", delete_word = "#86202c" }
+-- Neovim sets 'background' from the terminal, also when the terminal switches while Neovim runs.
+local diffs = {
+	dark = {
+		add = "#0a3a12",
+		add_word = "#1b5e20",
+		delete = "#4d0f18",
+		delete_word = "#86202c",
+		change = "#0c2a3f",
+		text = "#1f4367",
+	},
+	light = {
+		add = "#d3efcf",
+		add_word = "#a8dda4",
+		delete = "#fcdcd9",
+		delete_word = "#f5b3af",
+		change = "#dde8ee",
+		text = "#c5dcee",
+	},
+}
 
--- Vivid is the nvim counterpart of the Ghostty theme "Solarized Dark - Vivid". Shades differ a little.
+-- The same colors as the Ghostty theme "Solarized Light - Vivid". The plugin's light colors are too pale.
+local light = {
+	fg = "#2c4148",
+	base0 = "#2c4148",
+	base1 = "#1f363e",
+	base00 = "#506167",
+	base01 = "#576a71",
+	red = "#c72421",
+	orange = "#b34213",
+	yellow = "#826200",
+	green = "#5e6c00",
+	cyan = "#1e726c",
+	blue = "#1d6ba2",
+	violet = "#585dbc",
+	magenta = "#bd2971",
+}
+
+-- Vivid is the nvim counterpart of the Ghostty theme "Solarized Dark - Vivid". Accents differ a little.
 require("solarized-osaka").setup({
 	style = "vivid",
 	transparent = true,
+	on_colors = function(colors)
+		if vim.o.background ~= "light" then
+			return
+		end
+		for name, hex in pairs(light) do
+			colors[name] = hex
+			if colors[name .. "500"] then
+				colors[name .. "500"] = hex
+			end
+		end
+		colors.error, colors.warning, colors.info = light.red, light.yellow, light.blue
+		colors.hint, colors.todo, colors.fg_float = light.cyan, light.violet, light.fg
+	end,
 	-- Clear green and red for diffs, the same as in the Claude Code theme. The default is dark teal and red.
 	on_highlights = function(hl)
+		local diff = diffs[vim.o.background]
 		hl.DiffAdd = { bg = diff.add }
 		hl.DiffDelete = { bg = diff.delete }
-		hl.DiffChange = { bg = "#0c2a3f" }
-		hl.DiffText = { bg = "#1f4367", bold = true }
+		hl.DiffChange = { bg = diff.change }
+		hl.DiffText = { bg = diff.text, bold = true }
 		hl.MiniDiffOverAdd = { bg = diff.add }
 		hl.MiniDiffOverDelete = { bg = diff.delete }
 		hl.MiniDiffOverContext = { bg = diff.delete }
+		hl.MiniDiffOverContextBuf = { bg = diff.add }
 		hl.MiniDiffOverChange = { bg = diff.delete_word, bold = true }
 		hl.MiniDiffOverChangeBuf = { bg = diff.add_word, bold = true }
+		if vim.o.background == "light" then
+			hl.LineNr = { fg = "#7d7a5c" }
+			hl.FloatBorder = { fg = light.base01, bg = "#ffffff" }
+			hl.CursorLine = { bg = "#eee8d5" }
+			hl.Visual = { bg = "#ddd6c1" }
+			hl.PmenuSel = { fg = light.base1, bg = diff.text, bold = true }
+		end
 	end,
 })
 vim.cmd.colorscheme("solarized-osaka")
@@ -40,8 +97,7 @@ require("which-key").setup({
 require("mini.icons").setup()
 require("mini.icons").mock_nvim_web_devicons()
 
--- Custom tabline setup
-require("martijn.utils.tabline").setup()
+-- Custom tabline. set_own_highlights() below sets its colors.
 vim.o.showtabline = 1
 vim.o.tabline = "%!v:lua.require('martijn.utils.tabline').render()"
 
@@ -165,9 +221,17 @@ require("lualine").setup({
 	},
 })
 
--- Blue badge for a modified buffer in incline.
-local colors = require("solarized-osaka.colors").setup()
-vim.api.nvim_set_hl(0, "InclineModified", { fg = colors.base04, bg = colors.blue, bold = true })
+-- Blue badge for a modified buffer in incline. Set again after a switch between dark and light.
+local function set_own_highlights()
+	local colors = require("solarized-osaka.colors").setup()
+	vim.api.nvim_set_hl(0, "InclineModified", { fg = colors.base04, bg = colors.blue, bold = true })
+	require("martijn.utils.tabline").setup()
+end
+set_own_highlights()
+vim.api.nvim_create_autocmd("ColorScheme", {
+	group = vim.api.nvim_create_augroup("martijn_highlights", { clear = true }),
+	callback = set_own_highlights,
+})
 
 require("incline").setup({
 	window = {
@@ -189,7 +253,7 @@ require("incline").setup({
 })
 
 require("codediff").setup({
-	highlights = { char_insert = diff.add_word, char_delete = diff.delete_word },
+	highlights = { char_insert = "MiniDiffOverChangeBuf", char_delete = "MiniDiffOverChange" },
 	explorer = {
 		width = 50,
 		auto_open_on_cursor = true,
