@@ -8,6 +8,10 @@ background-blur = 20
 # Drag the window with option+click on its edge. Window lists show the herdr window title.
 macos-titlebar-style = hidden
 
+# Fullscreen (cmd+enter) also covers the notch strip of the MacBook screen.
+# The text starts below the notch.
+macos-non-native-fullscreen = padded-notch
+
 # JetBrains Mono (the default font). The wide screen runs at 1x (about 109 ppi), so text needs
 # slightly thicker strokes (macOS only) and clean edges.
 font-size = 14
