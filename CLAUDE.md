@@ -76,7 +76,7 @@ Git identity (`.name`, `.email`, `.signingkey`) comes from `[data]` in `.chezmoi
 ├── run_once_install-opencode.sh.tmpl      # opencode AI agent (--no-modify-path)
 ├── run_once_install-worktrunk.sh.tmpl     # worktrunk `wt` (brew/pacman/cargo; no shell install)
 ├── run_once_install-terminal.sh.tmpl      # Ghostty, herdr, lazygit, zoxide, glow, bat
-├── dot_local/bin/                         # keys (cheatsheet), ide (layout), herdr-move-workspace
+├── dot_local/bin/                         # keys (cheatsheet), theme (dark/light), ide (layout), herdr-move-workspace
 ├── dot_zshrc.tmpl                         # Zsh config (templated; sources ~/.zshrc.d/*.zsh)
 ├── dot_zshrc.d/                           # Modular zsh fragments (one file per tool)
 │   ├── opencode.zsh                       # opencode PATH + alias
@@ -91,7 +91,7 @@ Git identity (`.name`, `.email`, `.signingkey`) comes from `[data]` in `.chezmoi
 ├── dot_gitconfig.tmpl                     # Git config (templated for credential helper)
 ├── dot_claude/themes/                     # Claude Code theme (select with /theme; settings.json is not managed)
 └── dot_config/
-    ├── ghostty/                           # Terminal: config.ghostty, themes/ (palette source for all tools)
+    ├── ghostty/                           # Terminal: config.ghostty.tmpl, themes/ dark and light (palette source for all tools)
     ├── herdr/config.toml                  # Local agent workspace manager, prefix Ctrl+A
     ├── tmux/tmux.conf                     # tmux for SSH: same keys and theme as herdr
     ├── keys/                              # Key cheatsheet (prefix m) and its glow style. Update it with each key change; tests/keys.test.zsh checks it.

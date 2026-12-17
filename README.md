@@ -20,7 +20,7 @@ diffs, and correct the course. These dotfiles sharpen my tools for that work:
   show a branch like the "Files changed" view of a pull request, on my machine.
 - **The same keys everywhere.** herdr locally and tmux over SSH use the same prefix (`Ctrl+A`) and keys. One
   cheatsheet (`Ctrl+A m`) shows all of them.
-- **Calm and readable.** One theme (Solarized Dark - Vivid), clear borders between panes, and no noise.
+- **Calm and readable.** One theme (Solarized Vivid, dark or light), clear borders between panes, and no noise.
 
 Each change is small and goes in through a pull request. When something feels dull in daily work, I sharpen
 it here. The start is inspired by [craftzdog/dotfiles](https://github.com/craftzdog/dotfiles).
@@ -195,11 +195,14 @@ Then **log out and log back in** (or reboot) for the change to take effect.
 - Useful aliases for kubectl, terraform, docker, git, and more
 
 ### Theme
-**Solarized Dark - Vivid** in every tool, by [craftzdog](https://github.com/craftzdog) (Takuya Matsuyama). The source
-of the palette is `dot_config/ghostty/themes/Solarized Dark - Vivid`.
-- herdr and the Powerlevel10k prompt use the ANSI colors of the terminal, so they follow Ghostty.
-- tmux, lazygit, Hyprland and Claude Code have the palette values in their own config.
-- Claude Code: run `/theme` and select "Solarized Dark - Vivid". chezmoi does not manage `~/.claude/settings.json`.
+**Solarized Vivid**, dark and light, in every tool. The dark palette is by [craftzdog](https://github.com/craftzdog)
+(Takuya Matsuyama). The source of both palettes is `dot_config/ghostty/themes/`.
+- Ghostty follows the macOS appearance. `theme` or `Ctrl+A t` switches it; `theme dark` and `theme light` set it.
+- herdr, tmux, the prompt, lazygit, delta and Claude Code use the colors of the terminal by name or number, so they
+  follow Ghostty. The diff backgrounds are the numbers 22 to 88 in the palettes.
+- Neovim reads the background of the terminal and selects its own dark or light colors.
+- Hyprland has the dark values in its own config. On Linux, Ghostty is always dark.
+- Claude Code: run `/theme` and select "Solarized Vivid". chezmoi does not manage `~/.claude/settings.json`.
 
 ### Development Tools
 - **Neovim** - Primary editor with full IDE features
