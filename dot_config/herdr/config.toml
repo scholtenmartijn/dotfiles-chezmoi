@@ -11,10 +11,10 @@ name = "terminal"
 [theme.custom]
 panel_bg = "reset"
 sidebar_bg = "reset"
-# The terminal theme uses a light grey row, cream borders and grey tab text. These ANSI colors
-# are easier to read.
+# The terminal theme uses a light grey row, cream borders and grey tab text. These colors are
+# easier to read. The selected row is the selection blue of nvim and Claude Code.
 surface_dim = "black"
-active_row_bg = "black"
+active_row_bg = "#1f4367"
 selection_bg = "black"
 overlay0 = "darkgray"
 overlay1 = "lightblue"
