@@ -6,20 +6,30 @@ onboarding = false
 [theme]
 # Follows the ANSI palette of the terminal: Solarized Vivid, dark or light, in Ghostty.
 name = "terminal"
+# Follow the light or dark mode of the terminal for the [theme.custom.*] tables below.
+auto_switch = true
+dark_name = "terminal"
+light_name = "terminal"
 
 # Transparent panels, so the Ghostty glass also shows behind herdr.
 [theme.custom]
 panel_bg = "reset"
 sidebar_bg = "reset"
-# The terminal theme uses a light grey row, cream borders and grey tab text. These ANSI colors
-# are easier to read.
+# The terminal theme uses a light grey row, cream borders and grey tab text. These colors are
+# easier to read.
 surface_dim = "black"
-active_row_bg = "black"
 selection_bg = "black"
 overlay0 = "darkgray"
 overlay1 = "lightblue"
 # Git branch in the sidebar.
 mauve = "lightmagenta"
+
+# The selected row: the selection blue of nvim and Claude Code (palette 24).
+[theme.custom.dark]
+active_row_bg = "#1f4367"
+
+[theme.custom.light]
+active_row_bg = "#c5dcee"
 
 [ui]
 # Top bar: tabs on the left, the session name, the date (NL: dd-mm-yyyy) and the time on the right.

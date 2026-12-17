@@ -10,7 +10,7 @@
     "inactive": "ansi:blackBright",
     "subtle": "ansi:blackBright",
     "success": "ansi:green",
-    "error": "ansi:red",
+    "error": "ansi:redBright",
     "warning": "ansi:yellow",
     "merged": "ansi:magentaBright",
     "promptBorder": "ansi:blackBright",
