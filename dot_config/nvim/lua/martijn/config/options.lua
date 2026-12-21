@@ -77,7 +77,10 @@ vim.opt.wildignore:append({ "*.o", "*.obj", "*.pyc", "*.class", "*.jar" })
 -- Diff view
 vim.opt.fillchars:append("diff:╱")
 
--- For floating cmdline and messages
+-- For floating cmdline and messages. Since Neovim 0.13 the message time is in 'messagesopt'.
+if vim.fn.has("nvim-0.13") == 1 then
+	vim.opt.messagesopt:append("timeout:5000")
+end
 require("vim._core.ui2").enable({
 	enable = true,
 	msg = {
@@ -109,9 +112,8 @@ require("vim._core.ui2").enable({
 			wmsg = "msg",
 			typed_cmd = "cmd",
 		},
-		cmd = { height = 0.5 },
 		dialog = { height = 0.5 },
-		msg = { height = 0.3, timeout = 5000 },
+		msg = { height = 0.3 },
 		pager = { height = 0.5 },
 	},
 })
